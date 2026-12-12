@@ -1,0 +1,164 @@
+{
+  "checker": {
+    "binding": "verified",
+    "chain_evidence": "not-provided",
+    "ckb_vm_evidence": "not-executed",
+    "lowering_record": "verified",
+    "structural": "verified",
+    "typed_semantics": "verified",
+    "version": "0.33.0-alpha.2"
+  },
+  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "covered_runtime_features": [
+    "ckb-cell-data-decode",
+    "ckb-input-since",
+    "ckb-script-ref-read",
+    "ckb-serialized-script-read",
+    "ckb-source-cell-fields",
+    "ckb-source-view",
+    "source-group-input:GroupInput#0",
+    "cell-lock-script-size:SourceView#0",
+    "cell-source-count:SourceView#0",
+    "source-input:Input#0",
+    "cell-lock-hash-read:SourceView#0",
+    "cell-type-presence:SourceView#0",
+    "cell-type-hash-read:SourceView#0",
+    "cell-data-size:SourceView#0",
+    "cell-data-u64-le:SourceView#0",
+    "input-since-at:SourceView#0",
+    "current-script-hash:CurrentScript#0",
+    "source-output:Output#0",
+    "cell-capacity:SourceView#0",
+    "ckb-serialized-script-read",
+    "ckb-source-cell-fields",
+    "ckb-source-view",
+    "source-group-input:GroupInput#0",
+    "cell-lock-script-byte:SourceView#0",
+    "ckb-serialized-script-read",
+    "ckb-source-cell-fields",
+    "ckb-source-view",
+    "source-group-input:GroupInput#0",
+    "cell-lock-script-byte:SourceView#0",
+    "ckb-source-cell-fields",
+    "ckb-source-view",
+    "source-group-input:GroupInput#0",
+    "cell-capacity:SourceView#0"
+  ],
+  "effects": {
+    "context_reads": [
+      {
+        "access": "script",
+        "source": {
+          "kind": "current-script"
+        }
+      },
+      {
+        "access": "capacity",
+        "source": {
+          "kind": "group-input"
+        }
+      },
+      {
+        "access": "cardinality",
+        "source": {
+          "kind": "group-input"
+        }
+      },
+      {
+        "access": "cell-data",
+        "source": {
+          "kind": "group-input"
+        }
+      },
+      {
+        "access": "lock-script",
+        "source": {
+          "kind": "group-input"
+        }
+      },
+      {
+        "access": "since",
+        "source": {
+          "kind": "group-input"
+        }
+      },
+      {
+        "access": "type-script",
+        "source": {
+          "kind": "group-input"
+        }
+      },
+      {
+        "access": "capacity",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "cardinality",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "cell-data",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "lock-script",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "type-script",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "capacity",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "cardinality",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "cell-data",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "lock-script",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "type-script",
+        "source": {
+          "kind": "output"
+        }
+      }
+    ],
+    "lifecycle_ops": [],
+    "process_ops": []
+  },
+  "elf_bytes": 12192,
+  "elf_sha256": "7a6d2d067d006c155fb437a1da8788694dbd2bbc5361e3c75870c43829e1944b",
+  "entry": "session",
+  "proof_plan_sha256": "258d6df267e1f6c0c70814a325c3086809b11c981fa58e094a8c06fa0946644b",
+  "proof_records": 33,
+  "semantic_equivalence_claimed": false,
+  "source_sha256": "940a40b3f185e88d26088b519d1d63b3591ecf438202316fcdd743303a9a0be4",
+  "strict_issues": 0,
+  "upstream": "7a7820d14643d9c878217965b8e6c0af1eacd0f6"
+}
