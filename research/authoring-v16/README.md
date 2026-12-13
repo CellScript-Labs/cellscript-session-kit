@@ -28,3 +28,7 @@ The replay checks the candidate ELF digests, entry effects, proof digests and co
 ## Evidence boundary
 
 These checks cover only the listed entries and fixtures. A new package interface, claim contract, sidecar or compiler pin requires independent review even when the ELF matches. Resolve transaction OutPoints, read and write sets, and application identities before scheduling. Missing evidence requires serial execution. Production equivalence and deployment approval remain open.
+
+## Signed node follow-up
+
+[Local deployment and receipt replay](signed/) cover a separate run with these sources. The original measurements retain their stated scope.
