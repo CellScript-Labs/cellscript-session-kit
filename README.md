@@ -1,5 +1,7 @@
 # Session Kit in CellScript
 
+**[0.40 deployment replay](research/current/)** · Each assurance mode rebuilt 5 signed transactions exactly. The ELF shrank by 216 bytes.
+
 An independent Grand Translation research implementation of Luong Thanh Tung's
 [CKB Session Kit](https://github.com/luongthanhtung03/ckb-session-kit/tree/7a7820d14643d9c878217965b8e6c0af1eacd0f6)
 2.7.0 [session Lock](https://github.com/luongthanhtung03/ckb-session-kit/blob/7a7820d14643d9c878217965b8e6c0af1eacd0f6/contracts/session-lock/src/main.rs).

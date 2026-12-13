@@ -16,3 +16,7 @@ uses [c4a998a8](research/admission/compiler.rev). Reproduce with
 The [recorded results](docs/VERIFICATION.md) retain direct compatibility
 failures separately from the paired execution gate. The upstream tests,
 node and signature policy are unchanged.
+
+## 0.40 deployment identity · High for deployed clients · b52e7e278
+
+Run [the signed comparison](research/current/) against the previous admission study. Rebuilding the same source changes the identity of 1 program. Keep the old dependencies available to spend existing Cells. A fresh deployment needs its own builders and signatures. Each assurance mode rebuilt 5 signed transactions exactly. The ELF shrank by 216 bytes. The measured effects, proof counts and admission outcomes agree. No in-place migration is claimed.
