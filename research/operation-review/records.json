@@ -1,0 +1,15 @@
+[
+  {
+    "entry": "src_session.cell-session",
+    "sha256": "b8450bfab1b92e047c32dafacac59058515818f84ae4db94424c4cb28ec6e9a1",
+    "bytes": 11552,
+    "artifact": "b4a774308206ffea245b812875ed282a0fb4a0adadd445375a698da6773bbf5d",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 57,
+    "plan": "280879120dc14d444f21fe8c33d661f9ef556731b351051f30523343afe1c31b",
+    "sites": [],
+    "passed": 3,
+    "skipped": 9
+  }
+]
