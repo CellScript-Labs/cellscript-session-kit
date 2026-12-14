@@ -46,7 +46,12 @@ pub fn compile(name: &str, entry: &str, src: &str, dir: &Utf8Path, diagnostics: 
     assert!(!plan.is_empty());
     for item in plan {
         assert!(item.on_chain_checked);
-        assert_eq!(item.status, "ckb-runtime");
+        if item.category == "failure-abi" {
+            assert_eq!(item.status, "checked");
+            assert!(item.feature.starts_with("session_kit::session::SessionError::"));
+        } else {
+            assert_eq!(item.status, "ckb-runtime");
+        }
         assert_eq!(item.codegen_coverage_status, "covered");
     }
     let effects = &program.metadata.locks.iter().find(|a| a.name == entry).unwrap().effects;
@@ -57,6 +62,7 @@ pub fn compile(name: &str, entry: &str, src: &str, dir: &Utf8Path, diagnostics: 
         "elf_sha256":sha(&program.artifact_bytes), "elf_bytes":program.artifact_bytes.len(),
         "strict_issues":strict.issue_count,
         "proof_records":plan.len(),
+        "failure_abi":program.metadata.typed_semantics.failure_abi,
         "covered_runtime_features": plan.iter().map(|p| &p.feature).collect::<Vec<_>>(),
         "checker": {
             "version":checked.checker_version,

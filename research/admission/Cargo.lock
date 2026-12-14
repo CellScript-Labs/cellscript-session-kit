@@ -2193,20 +2193,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "session-admission"
-version = "0.1.0"
-dependencies = [
- "camino",
- "cellscript",
- "cellscript-ckb-adapter",
- "ckb-jsonrpc-types",
- "ckb-types",
- "hex",
- "serde_json",
- "sha2",
-]
-
-[[package]]
 name = "psl-types"
 version = "2.0.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2798,6 +2784,20 @@ dependencies = [
  "itoa",
  "ryu",
  "serde",
+]
+
+[[package]]
+name = "session-admission"
+version = "0.1.0"
+dependencies = [
+ "camino",
+ "cellscript",
+ "cellscript-ckb-adapter",
+ "ckb-jsonrpc-types",
+ "ckb-types",
+ "hex",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]

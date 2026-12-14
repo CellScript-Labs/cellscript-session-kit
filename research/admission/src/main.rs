@@ -80,6 +80,7 @@ fn main() {
     let strict = cellscript::proof_plan::soundness::check_metadata(meta, true);
     assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
     let public = fs::read(format!("target/artifacts/{name}.elf")).unwrap();
+    assert_eq!(public.as_slice(), elf);
     eprintln!("{entry} public={} candidate={} identical={}", public.len(), elf.len(), elf == public);
     let profile = &meta.target_profile;
     assert_eq!(profile.minimum_vm_version, 2);
@@ -122,7 +123,7 @@ fn main() {
 }
 
 fn review(work: &Path, network: Value, items: Vec<Value>) {
-    let raw = fs::read("research/admission/signed.json").unwrap();
+    let raw = fs::read("docs/signed.json").unwrap();
     let archive: Value = serde_json::from_slice(&raw).unwrap();
     assert_eq!(network, archive["network"]);
     let saved = &archive["run"];

@@ -10,8 +10,8 @@ publish = false
 
 [dependencies]
 camino = "1.1"
-cellscript = { path = "../../target/admission-deps/cellscript", default-features = false, features = ["cli", "vm-runner"] }
-cellscript-ckb-adapter = { path = "../../target/admission-deps/cellscript/crates/cellscript-ckb-adapter" }
+cellscript = { path = "../../.deps/cellscript", default-features = false, features = ["cli", "vm-runner"] }
+cellscript-ckb-adapter = { path = "../../.deps/cellscript/crates/cellscript-ckb-adapter" }
 ckb-types = "=1.1.1"
 ckb-jsonrpc-types = "=1.1.1"
 serde_json = "1"

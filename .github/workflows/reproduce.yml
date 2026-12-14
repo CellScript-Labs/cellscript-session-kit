@@ -16,10 +16,10 @@ jobs:
           node-version: 22.23.2
       - run: rustup toolchain install 1.99.0 --profile minimal --target riscv64imac-unknown-none-elf
       - run: rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy --target riscv64imac-unknown-none-elf
-      - run: ./scripts/replay-signed.sh
+      - run: ./research/admission/replay.sh
       - run: CARGO_BUILD_JOBS=4 CARGO_PROFILE_DEV_DEBUG=0 cargo clippy --locked --all-targets -- -D warnings
 
-  current-admission:
+  archived-admission:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:

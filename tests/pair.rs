@@ -179,10 +179,7 @@ fn execute(case: &str, elf: &Bytes, expected: i8, reference: bool) -> (Value, Va
     assert_eq!(vm.vm_version, 2);
     assert_eq!(trace.authoritative_cycles, trace.stepped_cycles);
     let exit = trace.exit_code.unwrap();
-    if reference {
-        assert_eq!(exit, expected, "{case}");
-    }
-    assert_eq!(exit == 0, expected == 0, "{case}: exit {exit}, reference {reference}");
+    assert_eq!(exit, expected, "{case}: reference {reference}");
     assert_eq!(whole.is_ok(), exit == 0, "{whole:?}");
     let fixture = json!({"fixture_sha256":fixture_hash(&ctx,&tx,&selected,&point),"tx_bytes":tx.data().as_slice().len(),
         "args_sha256":sha(&args),"args_bytes":args.len()});

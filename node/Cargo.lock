@@ -324,6 +324,7 @@ dependencies = [
 name = "cellscript-artifact-checker"
 version = "0.33.0-alpha.2"
 dependencies = [
+ "base64 0.22.1",
  "blake2b_simd",
  "clap",
  "serde",
@@ -2608,6 +2609,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "session-signed-replay"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "cellscript-tools",
+ "ckb-jsonrpc-types",
+ "ckb-testtool",
+ "ckb-types",
+ "getrandom 0.3.4",
+ "hex",
+ "secp256k1",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sha-1"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3089,22 +3106,6 @@ name = "unicode-xid"
 version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
-
-[[package]]
-name = "session-signed-replay"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "cellscript-tools",
- "ckb-jsonrpc-types",
- "ckb-testtool",
- "ckb-types",
- "getrandom 0.3.4",
- "hex",
- "secp256k1",
- "serde",
- "serde_json",
-]
 
 [[package]]
 name = "untrusted"

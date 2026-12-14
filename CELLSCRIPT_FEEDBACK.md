@@ -1,12 +1,14 @@
 # CellScript feedback register
 
+## Default Lock at [246a0694](compiler.rev)
+
+The [Lock](src/session.cell) maps 15 named errors in the upstream order. The original eight suites give 831 passes and 148 skips on each ELF. The [debugger corpus](docs/observations.json) has zero exit differences. The [signed replay](research/admission/) uses that same ELF in both assurance modes. Cost remains an open concern. Debugger cycles total 436,857,269 versus Rust's 203,671,738. Observed CellScript stack decreased from 6,160 to 4,160 bytes.
+
 ## Authoring v16 · Migration evidence
 
 All 1 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.
 
-The default compiler is [1f465296](compiler.rev). The secondary deployment
-uses [c4a998a8](research/admission/compiler.rev). Reproduce with
-`./scripts/check.sh` and the [admission replay](research/admission/README.md).
+The table records historical observations at 1f465296 and c4a998a8.
 
 | Finding | Severity and revision | Minimal case and observation | Recommendation |
 | --- | --- | --- | --- |

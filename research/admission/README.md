@@ -1,20 +1,19 @@
 # Replaying signed mixed sessions
 
-Use the [compiler SHA](compiler.rev) from the public research branch and
+Use the [compiler SHA](compiler.rev) shared with the root and
 [SDK SHA](sdk.rev). Starting at the repository root after installing the
 prerequisites in [the README](../../README.md), run
 
 ```sh
-mkdir -p .deps
-git clone --single-branch --branch codex/grand-translation-040 https://github.com/CellScript-Labs/CellScript.git .deps/research-compiler
-./research/admission/replay.sh .deps/research-compiler
+./research/admission/replay.sh
 ```
 
-The script extracts both revisions using Git archives and checks the
+The script verifies both dependency revisions and checks the
 frozen package, generates TypeScript builders, compares the resulting
-[evidence](evidence.json) and replays the [signed transactions](signed.json).
-The research compiler emitted 11,768 bytes versus the default 12,192.
-We redeployed and signed again on a fresh local chain. Both assurance
+[evidence](evidence.json) and replays the [signed transactions](../../docs/signed.json).
+The checked package and the paired suite emit the same 12,648 bytes.
+The [earlier receipt](signed.json) records a separate compiler study.
+Both assurance
 modes reconstructed all five eligible transactions byte for byte.
 The inventory includes only executing native groups. Mixed transactions
 also execute the external Rust Lock and secp where applicable.

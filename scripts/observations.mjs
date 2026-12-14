@@ -33,7 +33,7 @@ for (const row of executions) {
     assert(Number.isInteger(vm.cycles) && vm.cycles > 0)
     assert.equal(vm.status === 0, vm.code === 0)
   }
-  assert.equal(row.rust.code === 0, row.native.code === 0, id(row))
+  assert.equal(row.rust.code, row.native.code, id(row))
   if (seen.has(id(row))) assert.deepEqual(row, seen.get(id(row)))
   seen.set(id(row), row)
 }

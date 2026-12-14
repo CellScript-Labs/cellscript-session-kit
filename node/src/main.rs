@@ -229,11 +229,11 @@ impl Trial<'_> {
             if n + 1 == self.programs.len() {
                 let mut large = spend.clone();
                 large["outputs"][1]["capacity"] = json!(format!("0x{:x}", STAKE - LIMIT - 1));
-                cases.push(("above limit", large, src, self.hashes[i].as_str(), if i == 0 { 12 } else { 5 }));
+                cases.push(("above limit", large, src, self.hashes[i].as_str(), 12));
             }
             let mut early = spend.clone();
             early["inputs"][n + 1]["since"] = json!("0x8000000000000001");
-            cases.push(("too young", early, src, self.hashes[i].as_str(), if i == 0 { 14 } else { 5 }));
+            cases.push(("too young", early, src, self.hashes[i].as_str(), 14));
         }
         let i = self.programs[0];
         let hash = self.hashes[i].as_str();
@@ -245,17 +245,17 @@ impl Trial<'_> {
             parallel["outputs"][paid]["capacity"] = json!(format!("0x{:x}", 2 * LIMIT - SHANNONS));
             parallel["outputs"].as_array_mut().unwrap().push(output(STAKE - LIMIT, &self.script(0, false).unwrap()));
             parallel["outputs_data"].as_array_mut().unwrap().push(json!("0x"));
-            cases.push(("foreign Rust change", parallel, "Inputs[2].Lock", self.hashes[1].as_str(), 5));
+            cases.push(("foreign Rust change", parallel, "Inputs[2].Lock", self.hashes[1].as_str(), 13));
         }
         if self.programs.len() == 1 {
-            cases.push(("wrong recipient", wrong, "Inputs[1].Lock", hash, if i == 0 { 13 } else { 5 }));
+            cases.push(("wrong recipient", wrong, "Inputs[1].Lock", hash, 13));
         }
         let mut early = deadline.clone();
         early["inputs"][0]["since"] = json!("0x0");
-        cases.push(("deadline not met", early, "Inputs[0].Lock", hash, if i == 0 { 21 } else { 5 }));
+        cases.push(("deadline not met", early, "Inputs[0].Lock", hash, 21));
         let mut fee = deadline.clone();
         fee["outputs"][0]["capacity"] = json!(format!("0x{:x}", STAKE - 100_001));
-        cases.push(("excess return fee", fee, "Inputs[0].Lock", hash, if i == 0 { 24 } else { 5 }));
+        cases.push(("excess return fee", fee, "Inputs[0].Lock", hash, 24));
         cases
     }
 }

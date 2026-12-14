@@ -108,23 +108,23 @@
       "lifecycle_ops": [],
       "process_ops": []
     },
-    "elf_bytes": 11768,
-    "elf_sha256": "0x847be9f96298d5b7d986b82d356858c1389827ec9f7248164ec60ff6032de484",
-    "proof_records": 57,
-    "public_sha256": "0x7a6d2d067d006c155fb437a1da8788694dbd2bbc5361e3c75870c43829e1944b",
-    "same_elf": false,
+    "elf_bytes": 12648,
+    "elf_sha256": "0xe180284303dbe6d97d1bbcd33029e32fad746749e5a4e413e9aafdc86d164201",
+    "proof_records": 87,
+    "public_sha256": "0xe180284303dbe6d97d1bbcd33029e32fad746749e5a4e413e9aafdc86d164201",
+    "same_elf": true,
     "strict_issues": 0
   },
-  "compiler": "c4a998a866828cec0de1178e6cda8c3317b345a0",
-  "deployment": "0xf0cb02649cf84e1dff2c6c506f68f5fc9dd50a91af33a9222ab2f3ca8771fa6d",
+  "compiler": "246a0694582619ed54f2f2d2f53d1fc730713fe9",
+  "deployment": "0xe58b94d1e316996ed6d569915b751e5aa8eb0c5b8bf968da3fad333483e22002",
   "network": {
     "chain_id": "ckb_integration_test",
     "genesis_hash": "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5"
   },
-  "public_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "public_compiler": "246a0694582619ed54f2f2d2f53d1fc730713fe9",
   "sdk": "1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce",
-  "signed_sha256": "0x0cc14da08bdb3d184db5b25d32935b1a6edd2d2086a857eb7d349e5536d56cff",
-  "source_sha256": "0x940a40b3f185e88d26088b519d1d63b3591ecf438202316fcdd743303a9a0be4",
+  "signed_sha256": "0x9063695a549020d0e726d77af066af7c062152685cb5471f20845b27bb5cd4fa",
+  "source_sha256": "0xe2f1f65bf77d451092967e3416c4e0a4f751d6d6803b396c5d6445bebef5d2d6",
   "steps": [
     {
       "architect": {
@@ -156,9 +156,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x3034a97070063784a3c9a249a8c60b5340451da4811717ee8bd4197c222ca2f2",
+      "signed_sha256": "0x93a95348486ab4acbba606d7062b9cad66e91fff41070f5f3894de1831abe214",
       "trial": "rust",
-      "tx_hash": "0x3a86ce65209fae40d6fdc230811869e198dc1a47c9d2adc5933fbb8359c32b98",
+      "tx_hash": "0x2d3055524f18fb03849e9d70e7cad8309492ea1b746ad997f75f3ce16b1e829e",
       "witness_bytes": [
         85
       ]
@@ -195,9 +195,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x322c94c3bbb19d1d135003ef3e51dee704f85536970c13f5b7b48488aec57428",
+      "signed_sha256": "0x2d0a540f46d821254e51dc3f7a0ed5679825a997970ccac33eba7e8ee842100e",
       "trial": "rust",
-      "tx_hash": "0x052c230648d10033a3735ae5cbf4b716dcfd7f279ff9ed9f841a19d90da4c03b",
+      "tx_hash": "0x5e4bfebf94f5ab84919f90cbe0cf8167d76d64100c22fcc6caec51718d298a13",
       "witness_bytes": [
         85,
         2,
@@ -234,9 +234,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x329d5274646e4679d419a1ee3b7f5c8a8b907eb42d1089bbcff06dbadea96919",
+      "signed_sha256": "0x8153d39a45fdc2509d474fd2c542741c5c37a6c27d0e1ce1bde40334752b15f2",
       "trial": "rust",
-      "tx_hash": "0x4ddec1a2593232f33bb17441f4851f3a44011656bd368553ddf6b5e4bf93985b",
+      "tx_hash": "0x785db57f4b86341c29467796bb844dd9eac48d3ab8db47a4551563f9747f2308",
       "witness_bytes": [
         85,
         0
@@ -271,9 +271,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0xa3e18568c7d042e9768bb8998525be97542cdce34c42f1b704b662165ee9de69",
+      "signed_sha256": "0x03e6a4e5489f21e2c4c413933d0e11626b5c6e689266514e1d95c8a4c86d51ec",
       "trial": "rust",
-      "tx_hash": "0x50dc9acbac9701f29eb3d18d038a28e733cfb4eee1d18e0e286d926768bc5ce4",
+      "tx_hash": "0x4dfd58ad20a501123d6db04b1da3c6bfdb220ff4f4d779bde216f0efc7d36a8c",
       "witness_bytes": [
         0
       ]
@@ -308,9 +308,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x26d5985cd762a3eeced2e6badd05780a0c6fbb2ee72de0243d9ec0c1e689e840",
+      "signed_sha256": "0x19612643c378b3f579c580df07a84f815ea21397526700e8794038f2caf536f5",
       "trial": "cellscript",
-      "tx_hash": "0x6e56c847ebd81901fd360ef09854bb0e24c951fd10a35091b598331acf29a868",
+      "tx_hash": "0xb007fc940a2d5d9f1fb50a7b9b4e97f94f058d05f5e96d8caf6e740da6c261ea",
       "witness_bytes": [
         85
       ]
@@ -335,9 +335,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x35ef1379476c4eb95b082de08c67e5c39d4521e8ad556fb41f9d94838618f4f8",
+            "script_hash": "0xe83bd12a46f6ab421c7d39e40f5989799d37d334728a9b7cb7d3d3e0db45be3c",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x32e30d5c9da356d7f36f596f8b69f8ec2cd392b6edc155a3c0057f6dd6306a80"
+            "transaction_bytes_hash": "0x5d42b58a1572c4852013821a7cf2708359fd2171262eb136cc1294daa7b66482"
           }
         ]
       },
@@ -367,9 +367,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x35ef1379476c4eb95b082de08c67e5c39d4521e8ad556fb41f9d94838618f4f8",
+            "script_hash": "0xe83bd12a46f6ab421c7d39e40f5989799d37d334728a9b7cb7d3d3e0db45be3c",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x32e30d5c9da356d7f36f596f8b69f8ec2cd392b6edc155a3c0057f6dd6306a80"
+            "transaction_bytes_hash": "0x5d42b58a1572c4852013821a7cf2708359fd2171262eb136cc1294daa7b66482"
           }
         ]
       },
@@ -387,8 +387,8 @@
               "location": "input",
               "port": "in1",
               "script": {
-                "args": "0xa2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8df302f6b1b1c8ca304096e592ddf4dd72f1670a090d7b275135982b3b945838b00e40b54020000000200000000000000a2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8",
-                "code_hash": "0x0e043080c8dc5216437a8d91641f37c2bdefb47ae6da42be2e28a9abdedc6685",
+                "args": "0x8628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e67ea0645e33c23f799172ce2388e55da64cf4bc8e718fe0dec9f4cd68dc8efea00e40b540200000002000000000000008628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e",
+                "code_hash": "0xa6dc7b93c12bfa58a47da3fcbec36884b46c64f16ef9f0246b9812b23d66befc",
                 "hash_type": "data2"
               },
               "script_role": "lock",
@@ -414,9 +414,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x59a0bcfefcf18557e1900005feb86da4d44c9b5f02a20b0d83c1356a9380dbc9",
+      "signed_sha256": "0xa9d5283ebcdba1f5db4a59e440004cd04e63d49331fd833b888e3a0e60b0ce5e",
       "trial": "cellscript",
-      "tx_hash": "0x68c2ce5c53f1914035f83231f0e59bfaf58e12dc4cd4e7b8c977c513e997a41f",
+      "tx_hash": "0x3eaf45dd14c5dc315d1a42639f2dca1481158870c5614ea37c041744dd9abe43",
       "witness_bytes": [
         85,
         0,
@@ -443,9 +443,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x35ef1379476c4eb95b082de08c67e5c39d4521e8ad556fb41f9d94838618f4f8",
+            "script_hash": "0xe83bd12a46f6ab421c7d39e40f5989799d37d334728a9b7cb7d3d3e0db45be3c",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x63c12d828562ef125117ea95c119919286f506aa87166aec0f7622080056d934"
+            "transaction_bytes_hash": "0xb3348e29cd8e0ff40b4575bb14012a8a34db2b4c4221e73216f977cd99874110"
           }
         ]
       },
@@ -475,9 +475,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x35ef1379476c4eb95b082de08c67e5c39d4521e8ad556fb41f9d94838618f4f8",
+            "script_hash": "0xe83bd12a46f6ab421c7d39e40f5989799d37d334728a9b7cb7d3d3e0db45be3c",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x63c12d828562ef125117ea95c119919286f506aa87166aec0f7622080056d934"
+            "transaction_bytes_hash": "0xb3348e29cd8e0ff40b4575bb14012a8a34db2b4c4221e73216f977cd99874110"
           }
         ]
       },
@@ -495,8 +495,8 @@
               "location": "input",
               "port": "in1",
               "script": {
-                "args": "0xa2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8df302f6b1b1c8ca304096e592ddf4dd72f1670a090d7b275135982b3b945838b00e40b54020000000200000000000000a2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8",
-                "code_hash": "0x0e043080c8dc5216437a8d91641f37c2bdefb47ae6da42be2e28a9abdedc6685",
+                "args": "0x8628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e67ea0645e33c23f799172ce2388e55da64cf4bc8e718fe0dec9f4cd68dc8efea00e40b540200000002000000000000008628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e",
+                "code_hash": "0xa6dc7b93c12bfa58a47da3fcbec36884b46c64f16ef9f0246b9812b23d66befc",
                 "hash_type": "data2"
               },
               "script_role": "lock",
@@ -520,9 +520,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x3206c581c08d5d130107f8093bc20a6cc6a90cc3232088129c7dc62948b97c66",
+      "signed_sha256": "0xa9db6c63da3cbdc2989bf97826ab958f1a648430a695c21ec47d3c007e668f05",
       "trial": "cellscript",
-      "tx_hash": "0x3108446fb6ac80c64ea67225d3e89a2fc47f70ca94a18bb9966d5f664a10f7d1",
+      "tx_hash": "0x9fd742efa5debde57841a95ebf9bce7a13eae508a874b64183f787c7ff83f1a1",
       "witness_bytes": [
         85,
         0
@@ -548,9 +548,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x010369e2d0cad5596a4ccad68329fe9364c8aef410bcd52b54712dbce67fb8d0",
+            "script_hash": "0x982288217f14afe748792ac36a5e4f39c112f27db581f6a6a86cf5e2d316e22b",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x8b33abd5e3bbf1341704eb9edc7efbc2a8ebb2c6144a1a0a2777861f9b393bc2"
+            "transaction_bytes_hash": "0xf2d644766ed80bf3ba38bbab0a654da322f183c94e1b0b988c237bcf72b13a0d"
           }
         ]
       },
@@ -580,9 +580,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x010369e2d0cad5596a4ccad68329fe9364c8aef410bcd52b54712dbce67fb8d0",
+            "script_hash": "0x982288217f14afe748792ac36a5e4f39c112f27db581f6a6a86cf5e2d316e22b",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x8b33abd5e3bbf1341704eb9edc7efbc2a8ebb2c6144a1a0a2777861f9b393bc2"
+            "transaction_bytes_hash": "0xf2d644766ed80bf3ba38bbab0a654da322f183c94e1b0b988c237bcf72b13a0d"
           }
         ]
       },
@@ -600,8 +600,8 @@
               "location": "input",
               "port": "in0",
               "script": {
-                "args": "0xa2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8df302f6b1b1c8ca304096e592ddf4dd72f1670a090d7b275135982b3b945838b00e40b54020000000200000000000000a2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e80100000000000000",
-                "code_hash": "0x0e043080c8dc5216437a8d91641f37c2bdefb47ae6da42be2e28a9abdedc6685",
+                "args": "0x8628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e67ea0645e33c23f799172ce2388e55da64cf4bc8e718fe0dec9f4cd68dc8efea00e40b540200000002000000000000008628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e0100000000000000",
+                "code_hash": "0xa6dc7b93c12bfa58a47da3fcbec36884b46c64f16ef9f0246b9812b23d66befc",
                 "hash_type": "data2"
               },
               "script_role": "lock",
@@ -624,9 +624,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0xcc00e7ae2cd869e08ca667192a848c596bdd93a5d1631aacd4ced8676d932695",
+      "signed_sha256": "0x491fdf984803bfea55c2456fae4d19655a8b3c29b497c024741b1f21a485da9f",
       "trial": "cellscript",
-      "tx_hash": "0xecbd207e276b748546e30b13004e8e3f43f7f8eff7944e455abc720e6fa66b47",
+      "tx_hash": "0x3febc1434409426fc72b4d37d688759519d341af4d364d06213f34eb1239961f",
       "witness_bytes": [
         0
       ]
@@ -662,9 +662,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0xbe4b15dac39a3e9efdaadc5eea84441d28ed671e0309e902ba4646a21260ddec",
+      "signed_sha256": "0xf8399269761473d3ae0bf685af57182ed076a581868125d375abe66eb93ff100",
       "trial": "mixed",
-      "tx_hash": "0xfbc5cc4401a4a46b47cc705e5d17c5d0ec281c77592261cea6b588910c86edbb",
+      "tx_hash": "0x0c969a999ee78c97438b875553b913340b924a2064bcd51732c1a0365887db30",
       "witness_bytes": [
         85
       ]
@@ -689,9 +689,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x35ef1379476c4eb95b082de08c67e5c39d4521e8ad556fb41f9d94838618f4f8",
+            "script_hash": "0xe83bd12a46f6ab421c7d39e40f5989799d37d334728a9b7cb7d3d3e0db45be3c",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x30b3f1fbe7b329f3dfdd218d96835d2a3e9a1d6f821319ebcdae0a257056bf31"
+            "transaction_bytes_hash": "0xe1c9905e492cdf7bddadd9bda114db4b45ca3357e0241fd886f5f9fe2af64057"
           }
         ]
       },
@@ -721,9 +721,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x35ef1379476c4eb95b082de08c67e5c39d4521e8ad556fb41f9d94838618f4f8",
+            "script_hash": "0xe83bd12a46f6ab421c7d39e40f5989799d37d334728a9b7cb7d3d3e0db45be3c",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x30b3f1fbe7b329f3dfdd218d96835d2a3e9a1d6f821319ebcdae0a257056bf31"
+            "transaction_bytes_hash": "0xe1c9905e492cdf7bddadd9bda114db4b45ca3357e0241fd886f5f9fe2af64057"
           }
         ]
       },
@@ -741,8 +741,8 @@
               "location": "input",
               "port": "in2",
               "script": {
-                "args": "0xa2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8df302f6b1b1c8ca304096e592ddf4dd72f1670a090d7b275135982b3b945838b00e40b54020000000200000000000000a2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8",
-                "code_hash": "0x0e043080c8dc5216437a8d91641f37c2bdefb47ae6da42be2e28a9abdedc6685",
+                "args": "0x8628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e67ea0645e33c23f799172ce2388e55da64cf4bc8e718fe0dec9f4cd68dc8efea00e40b540200000002000000000000008628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e",
+                "code_hash": "0xa6dc7b93c12bfa58a47da3fcbec36884b46c64f16ef9f0246b9812b23d66befc",
                 "hash_type": "data2"
               },
               "script_role": "lock",
@@ -769,9 +769,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x213457fcb57be3fd6fdfb3ad59ea426da74dc39d42cd45233936d09aad676bab",
+      "signed_sha256": "0x14da24eb93f1233abeac06a38aeaa3c930d6e0a61b171e016636fb57e7786979",
       "trial": "mixed",
-      "tx_hash": "0x0306e1e97f6f77a7729c14c715f937c2f336022389d712b8c2ab7b777729118f",
+      "tx_hash": "0x967399f14b680eab446558d9688749617b1f328c6e66f67fa7fd1a98c23c53dc",
       "witness_bytes": [
         85,
         2,
@@ -799,9 +799,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x35ef1379476c4eb95b082de08c67e5c39d4521e8ad556fb41f9d94838618f4f8",
+            "script_hash": "0xe83bd12a46f6ab421c7d39e40f5989799d37d334728a9b7cb7d3d3e0db45be3c",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x8773626a9d22f3dfe4ac64302f60d37afcc85105c87a02ee0d721cba06ee68dd"
+            "transaction_bytes_hash": "0x3310043e3c92ab3c4df14d2eb6952c15420ffcd80ec31c5fa412146b23c79daf"
           }
         ]
       },
@@ -831,9 +831,9 @@
               }
             ],
             "output_indexes": [],
-            "script_hash": "0x35ef1379476c4eb95b082de08c67e5c39d4521e8ad556fb41f9d94838618f4f8",
+            "script_hash": "0xe83bd12a46f6ab421c7d39e40f5989799d37d334728a9b7cb7d3d3e0db45be3c",
             "script_role": "lock",
-            "transaction_bytes_hash": "0x8773626a9d22f3dfe4ac64302f60d37afcc85105c87a02ee0d721cba06ee68dd"
+            "transaction_bytes_hash": "0x3310043e3c92ab3c4df14d2eb6952c15420ffcd80ec31c5fa412146b23c79daf"
           }
         ]
       },
@@ -851,8 +851,8 @@
               "location": "input",
               "port": "in1",
               "script": {
-                "args": "0xa2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8df302f6b1b1c8ca304096e592ddf4dd72f1670a090d7b275135982b3b945838b00e40b54020000000200000000000000a2f0845230daf64bfc23fb4ff7950ecb82913826558759f6dbcee37ed6f3f5e8",
-                "code_hash": "0x0e043080c8dc5216437a8d91641f37c2bdefb47ae6da42be2e28a9abdedc6685",
+                "args": "0x8628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e67ea0645e33c23f799172ce2388e55da64cf4bc8e718fe0dec9f4cd68dc8efea00e40b540200000002000000000000008628bb74df072bfa033684c96ae937487312d2c8b0ace1f0ca0d70d9cb8fee0e",
+                "code_hash": "0xa6dc7b93c12bfa58a47da3fcbec36884b46c64f16ef9f0246b9812b23d66befc",
                 "hash_type": "data2"
               },
               "script_role": "lock",
@@ -876,9 +876,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x2b4bd5a0a47b63725f3fa03e055af22fb8360926e6b7210f099495f777c88b41",
+      "signed_sha256": "0xcd5a1c0d2f55ef9c7b57e972472db5a34113c4dd44a09f792913fe8371833a3c",
       "trial": "mixed",
-      "tx_hash": "0xe15564d659db637de2a5bd01ce79d3afc2fd8705791b947bfbf3f4afc9061d13",
+      "tx_hash": "0x9e474d5c574603fd9fbc6d86d90510f90e7d372a74c72b6fbbe0348e144c8e60",
       "witness_bytes": [
         85,
         0
@@ -913,9 +913,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0xec7095b7f71aed18f7cda796adb4a25fc119f72f66d1cf4e61fae105de2d0bee",
+      "signed_sha256": "0xeb974e87eb6f46e8146fe294b677b453c5cd5c05309f65ce94b939b7700aca07",
       "trial": "mixed",
-      "tx_hash": "0xd6dadb871a7aa857e12e2bcfc36c716b3afa30b78bd177333c752550b1cf4b3f",
+      "tx_hash": "0xbac7c238770217c7d04cef22f22543906310f7c65739372540bbc4a39c633028",
       "witness_bytes": [
         0
       ]

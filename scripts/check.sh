@@ -29,12 +29,16 @@ ln -sfn "$root/target/debug/examples/paired-debugger" target/paired/ckb-debugger
 : >target/paired/observations.ndjson
 export SESSION_DEBUGGER="$root/.deps/debugger/ckb-debugger" SESSION_OUTPUT="$root/target"
 export REQUIRE_LOCK_TESTS=1 HOST_LOCK_BUILD=1
+suites=(test/{session-lock,deadline-revoke,deadline-fuzz,deadline-library,property-fuzz,property-groups,property-library,property-subscription}.test.ts)
 (
   cd .deps/session-kit
   PATH="$root/target/paired:$PATH" ./node_modules/.bin/vitest run --maxWorkers=3 \
-    test/{session-lock,deadline-revoke,deadline-fuzz,deadline-library,property-fuzz,property-groups,property-library,property-subscription}.test.ts \
+    "${suites[@]}" \
     2>&1 | tee "$root/target/pair.log"
   grep -Eq '831 passed.*148 skipped' "$root/target/pair.log"
+  PATH="$root/.deps/debugger:$PATH" DEADLINE_LOCK_BINARY="$root/target/artifacts/session-lock.elf" \
+    ./node_modules/.bin/vitest run --maxWorkers=3 "${suites[@]}" 2>&1 | tee "$root/target/direct.log"
+  grep -Eq '831 passed.*148 skipped' "$root/target/direct.log"
   PATH="$root/.deps/debugger:$PATH" DEADLINE_LOCK_BINARY="$root/target/artifacts/session-lock.elf" PRINT_CYCLES=1 \
     ./node_modules/.bin/vitest run test/deadline-revoke.test.ts -t 'return mode with 1, 4 and 16 inputs'
 )

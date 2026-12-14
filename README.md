@@ -1,6 +1,6 @@
 # Session Kit in CellScript
 
-**[0.40 deployment replay](research/current/)** · Each assurance mode rebuilt 5 signed transactions exactly. The ELF shrank by 216 bytes.
+**[0.40 default Lock](src/session.cell)** · The original eight suites pass with both programs. Every measured refusal returns the original error.
 
 An independent Grand Translation research implementation of Luong Thanh Tung's
 [CKB Session Kit](https://github.com/luongthanhtung03/ckb-session-kit/tree/7a7820d14643d9c878217965b8e6c0af1eacd0f6)
@@ -26,20 +26,20 @@ or endorsement.
 ## Results
 
 - [Eight upstream suites](docs/observations.json) passed 831 tests on the
-  Linux Rust reference with 148 skipped. The paired debugger observed
-  **12,893 matching verdicts** across 11,650 distinct fixture and group
-  index pairs. All 8,788 business refusals differed in exit code.
+  Linux Rust reference and again on CellScript with 148 skipped in each run. The paired debugger observed
+  **12,893 identical numeric exits** across 11,650 distinct fixture and group
+  index pairs. All 8,788 refusals match, covering codes 10 through 24.
   A VM0 execution fault occurred on both sides and is reported separately.
 - [31 focused Data2 comparisons](docs/results.json) cover authority,
   overflow, token extensions, group consistency, the return fee boundary
   and raw witnesses. [Compiler evidence](docs/compiler.json) records
-  33 covered ProofPlan records, zero strict issues and entry effects.
+  87 covered ProofPlan records, zero strict issues and entry effects.
 - [Signed node archive](docs/signed.json) spans Rust, native and mixed
   sessions. Each arm committed opening, delegated spending, owner
   revocation and permissionless return. There were 19 expected dry-run
   refusals across the three arms. The deployment is a separate transaction.
 - [Recipe and ProtocolBundle](research/admission/README.md) replay five
-  native-bearing transactions from a separately signed deployment in
+  native-bearing transactions from the same signed deployment in
   Developer and Architect modes. The remaining seven transactions have
   no executing native group and fail empty-bundle admission as expected.
 
@@ -55,12 +55,13 @@ environment, Rust 1.97.1 with rustfmt and Clippy, and Rust 1.99.0 with
 ```sh
 ./scripts/check.sh
 ./scripts/replay-signed.sh
+./research/admission/replay.sh
 ```
 
 The first command fetches pinned sources, checks the debugger archive and
 Rust guest hashes, rebuilds the native artifact, runs both VM experiments
 and compares snapshots. The second includes the first and checks archived
-signatures, genesis, block inclusion, per-group costs and rejects. To
+signatures, genesis, block inclusion, per-group costs and rejects. The third adds both SDK checks. To
 generate a new disposable local chain, run `./scripts/node.sh` with
 `CKB_BIN` pointing at a build of [the pinned revision](node/ckb.rev),
 or install Rust 1.95.0 and the CKB build prerequisites for the fallback

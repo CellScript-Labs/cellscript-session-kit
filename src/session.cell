@@ -3,16 +3,34 @@
 // No session witness, second signature or external process is required.
 module session_kit::session;
 
-private const ARGS: u64 = 53;
-private const OWNER: u64 = 0;
-private const KEY: u64 = 32;
-private const TOKEN: u64 = 80;
-private const VALUE: u64 = 72057594037927936;
-private const METRIC: u64 = 2305843009213693952;
-private const MAX_TIME: u64 = 34359738368;
-private const RETURN_FEE: u64 = 100000;
+error SessionError {
+    BadArgs = 10,
+    NotAuthorized = 11,
+    OutflowExceeded = 12,
+    RecipientNotAllowed = 13,
+    RateLimited = 14,
+    CapacityOverflow = 15,
+    TooManyChangeCells = 16,
+    KeyCellGrew = 17,
+    TypedCell = 18,
+    TokenData = 19,
+    TokenOutflowExceeded = 20,
+    DeadlineNotReached = 21,
+    ReturnForeignInput = 22,
+    ReturnBadOutput = 23,
+    ReturnFeeExceeded = 24,
+}
 
-private fn matches_arg(offset: u64, candidate: Hash) -> bool {
+const ARGS: u64 = 53;
+const OWNER: u64 = 0;
+const KEY: u64 = 32;
+const TOKEN: u64 = 80;
+const VALUE: u64 = 72057594037927936;
+const METRIC: u64 = 2305843009213693952;
+const MAX_TIME: u64 = 34359738368;
+const RETURN_FEE: u64 = 100000;
+
+fn matches_arg(offset: u64, candidate: Hash) -> bool {
     let bytes = candidate.0;
     let first = source::group_input(0);
     for i in 0..32 {
@@ -21,7 +39,7 @@ private fn matches_arg(offset: u64, candidate: Hash) -> bool {
     return true;
 }
 
-private fn word(offset: u64) -> u64 {
+fn word(offset: u64) -> u64 {
     let first = source::group_input(0);
     let mut number: u64 = 0;
     for i in 0..8 {
@@ -30,33 +48,44 @@ private fn word(offset: u64) -> u64 {
     return number;
 }
 
-private fn amount(lo: u64, hi: u64) -> u128 {
+fn amount(lo: u64, hi: u64) -> u128 {
     return (hi as u128) * 18446744073709551616 + lo as u128;
 }
 
-private fn within_limit(count: u64, change: u64, limit: u64) -> bool {
+fn add_tokens(total: u128, value: u128) -> u128 {
+    require value <= 340282366920938463463374607431768211455 - total else SessionError::CapacityOverflow;
+    return total + value;
+}
+
+fn group_capacity(count: u64) -> u64 {
     let mut spent: u64 = 0;
     for i in 0..count {
         let value = ckb::cell_capacity(source::group_input(i));
-        if value > 18446744073709551615 - spent { return false; }
+        require value <= 18446744073709551615 - spent else SessionError::CapacityOverflow;
         spent += value;
     }
-    if change >= spent { return true; }
-    return spent - change <= limit;
+    return spent;
 }
 
-private fn deadline_return(count: u64, deadline: u64, token: bool, tokens: u128) -> bool {
+fn within_limit(spent: u64, change: u64, limit: u64) -> bool {
+    return change >= spent || spent - change <= limit;
+}
+
+// Check return authority before reading token data. A foreign input
+// takes precedence over an early Since value within the group.
+fn deadline_reached(count: u64, inputs: u64, deadline: u64) -> bool {
     let flags = deadline / VALUE;
     let value = deadline % VALUE;
-    if value == 0 { return false; }
-    if flags != 0 {
-        if flags != 64 || value > MAX_TIME { return false; }
-    }
-    if count != ckb::cell_count(source::input(0)) { return false; }
+    require value != 0 && (flags == 0 || (flags == 64 && value <= MAX_TIME)) else SessionError::NotAuthorized;
+    require count == inputs else SessionError::ReturnForeignInput;
     for i in 0..count {
         let actual = ckb::input_since_at(source::group_input(i));
         if actual / VALUE != flags || actual % VALUE < value { return false; }
     }
+    return true;
+}
+
+fn valid_return(token: bool, tokens: u128) -> bool {
     let out = source::output(0);
     if ckb::cell_count(out) != 1 { return false; }
     if !matches_arg(OWNER, ckb::cell_lock_hash(out)) { return false; }
@@ -68,30 +97,31 @@ private fn deadline_return(count: u64, deadline: u64, token: bool, tokens: u128)
     } else {
         if tokens != 0 || ckb::cell_data_size(out) != 0 { return false; }
     }
-    return within_limit(count, ckb::cell_capacity(out), RETURN_FEE);
+    return true;
 }
 
-private fn key_tokens(inputs: u64) -> u128 {
+fn key_tokens(inputs: u64) -> u128 {
     let mut total: u128 = 0;
     for i in 0..inputs {
         let item = source::input(i);
         if matches_arg(KEY, ckb::cell_lock_hash(item)) && ckb::cell_has_type(item) {
             if matches_arg(TOKEN, ckb::cell_type_hash(item)) && ckb::cell_data_size(item) >= 16 {
-                total += amount(ckb::cell_data_u64_le(item, 0), ckb::cell_data_u64_le(item, 8));
+                total = add_tokens(total, amount(ckb::cell_data_u64_le(item, 0), ckb::cell_data_u64_le(item, 8)));
             }
         }
     }
     return total;
 }
 
-private fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u128) -> bool {
+fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u128) -> bool {
     let interval = word(72);
     if interval > 0 {
         for i in 0..count {
             let actual = ckb::input_since_at(source::group_input(i));
-            if actual / METRIC != 4 || actual % VALUE < interval { return false; }
+            require actual / METRIC == 4 && actual % VALUE >= interval else SessionError::RateLimited;
         }
     }
+    let spent = group_capacity(count);
     let self_hash = ckb::current_script_hash();
     let mut returned: bool = false;
     let mut change: u64 = 0;
@@ -103,31 +133,31 @@ private fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u
         let out = source::output(i);
         let owner = ckb::cell_lock_hash(out);
         if owner == self_hash {
-            if returned { return false; }
+            require !returned else SessionError::TooManyChangeCells;
             returned = true;
             if ckb::cell_has_type(out) {
-                if !token { return false; }
-                if !matches_arg(TOKEN, ckb::cell_type_hash(out)) { return false; }
-                if ckb::cell_data_size(out) != 16 { return false; }
+                require token else SessionError::TypedCell;
+                require matches_arg(TOKEN, ckb::cell_type_hash(out)) else SessionError::TypedCell;
+                require ckb::cell_data_size(out) == 16 else SessionError::TokenData;
                 token_change = amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, 8));
             }
             change = ckb::cell_capacity(out);
         } else if recipient > 0 {
             if matches_arg(KEY, owner) {
                 let payment = ckb::cell_capacity(out);
-                if payment > 18446744073709551615 - key_out { return false; }
+                require payment <= 18446744073709551615 - key_out else SessionError::CapacityOverflow;
                 key_out += payment;
                 if token && ckb::cell_has_type(out) {
                     if matches_arg(TOKEN, ckb::cell_type_hash(out)) {
-                        if ckb::cell_data_size(out) < 16 { return false; }
-                        key_token_out += amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, 8));
+                        require ckb::cell_data_size(out) >= 16 else SessionError::TokenData;
+                        key_token_out = add_tokens(key_token_out, amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, 8)));
                     }
                 }
             } else {
-                if !matches_arg(recipient, owner) && !matches_arg(OWNER, owner) { return false; }
+                require matches_arg(recipient, owner) || matches_arg(OWNER, owner) else SessionError::RecipientNotAllowed;
                 if ckb::cell_has_type(out) {
-                    if !token { return false; }
-                    if !matches_arg(TOKEN, ckb::cell_type_hash(out)) { return false; }
+                    require token else SessionError::TypedCell;
+                    require matches_arg(TOKEN, ckb::cell_type_hash(out)) else SessionError::TypedCell;
                 }
             }
         }
@@ -142,26 +172,26 @@ private fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u
                 key_in += ckb::cell_capacity(item) as u128;
             }
         }
-        if (key_out as u128) > key_in { return false; }
+        require (key_out as u128) <= key_in else SessionError::KeyCellGrew;
     }
-    if !within_limit(count, change, word(64)) { return false; }
+    require within_limit(spent, change, word(64)) else SessionError::OutflowExceeded;
     if token {
         if recipient > 0 {
-            if key_token_out > key_tokens(inputs) { return false; }
+            require key_token_out <= key_tokens(inputs) else SessionError::KeyCellGrew;
         }
         if tokens > token_change {
-            if tokens - token_change > amount(word(112), word(120)) { return false; }
+            require tokens - token_change <= amount(word(112), word(120)) else SessionError::TokenOutflowExceeded;
         }
     }
     return true;
 }
 
-private fn authorize() -> bool {
+fn authorize() -> bool {
     let first = source::group_input(0);
     let size = ckb::cell_lock_size(first) - ARGS;
     let deadline = size == 88 || size == 120 || size == 136 || size == 168;
     if !deadline {
-        if size != 80 && size != 112 && size != 128 && size != 160 { return false; }
+        require size == 80 || size == 112 || size == 128 || size == 160 else SessionError::BadArgs;
     }
     let token = size >= 128;
     let mut recipient: u64 = 0;
@@ -178,6 +208,10 @@ private fn authorize() -> bool {
         if matches_arg(OWNER, owner) { return true; }
         if matches_arg(KEY, owner) { delegated = true; }
     }
+    if !delegated {
+        require deadline else SessionError::NotAuthorized;
+        require deadline_reached(count, inputs, word(size - 8)) else SessionError::DeadlineNotReached;
+    }
     // Only inputs in this group count against the token spending limit.
     // Upstream takes the first 16 bytes on inputs, with exact width on change.
     let mut tokens: u128 = 0;
@@ -186,24 +220,26 @@ private fn authorize() -> bool {
     for i in 0..count {
         let cell = source::group_input(i);
         if ckb::cell_has_type(cell) {
-            if !token { return false; }
+            require token else SessionError::TypedCell;
             let actual = ckb::cell_type_hash(cell);
             if typed {
-                if actual != expected { return false; }
+                require actual == expected else SessionError::TypedCell;
             } else {
-                if !matches_arg(TOKEN, actual) { return false; }
+                require matches_arg(TOKEN, actual) else SessionError::TypedCell;
                 typed = true;
                 expected = actual;
             }
-            if ckb::cell_data_size(cell) < 16 { return false; }
-            tokens += amount(ckb::cell_data_u64_le(cell, 0), ckb::cell_data_u64_le(cell, 8));
+            require ckb::cell_data_size(cell) >= 16 else SessionError::TokenData;
+            tokens = add_tokens(tokens, amount(ckb::cell_data_u64_le(cell, 0), ckb::cell_data_u64_le(cell, 8)));
         }
     }
     if delegated { return spend(count, inputs, recipient, token, tokens); }
-    if !deadline { return false; }
-    return deadline_return(count, word(size - 8), token, tokens);
+    let spent = group_capacity(count);
+    require valid_return(token, tokens) else SessionError::ReturnBadOutput;
+    require within_limit(spent, ckb::cell_capacity(source::output(0)), RETURN_FEE) else SessionError::ReturnFeeExceeded;
+    return true;
 }
 
-public lock session() {
+pub lock session() {
     authorize()
 }
