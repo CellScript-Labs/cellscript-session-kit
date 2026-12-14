@@ -6,7 +6,7 @@ export CARGO_BUILD_JOBS=4 CARGO_PROFILE_DEV_DEBUG=0
 unset CARGO_TARGET_DIR DEADLINE_LOCK_BINARY PREVIOUS_LOCK_BINARY
 ./scripts/prepare.sh
 root=$PWD
-mkdir -p target/paired .deps/debugger
+mkdir -p target/paired target/corpus .deps/debugger
 if [[ ! -f .deps/debugger.tar.gz ]]; then
   curl -fsSL --retry 3 https://github.com/nervosnetwork/ckb-standalone-debugger/releases/download/v1.1.1/ckb-debugger_v1.1.1_x86_64-unknown-linux-gnu.tar.gz -o .deps/debugger.tar.gz
 fi
@@ -43,4 +43,7 @@ suites=(test/{session-lock,deadline-revoke,deadline-fuzz,deadline-library,proper
     ./node_modules/.bin/vitest run test/deadline-revoke.test.ts -t 'return mode with 1, 4 and 16 inputs'
 )
 node scripts/observations.mjs
+cargo run --locked --example profile-corpus
+node scripts/profile.mjs
+cmp docs/profile.json target/profile.json
 cmp docs/observations.json target/observations.json

@@ -183,7 +183,11 @@ fn execute(case: &str, elf: &Bytes, expected: i8, reference: bool) -> (Value, Va
     assert_eq!(whole.is_ok(), exit == 0, "{whole:?}");
     let fixture = json!({"fixture_sha256":fixture_hash(&ctx,&tx,&selected,&point),"tx_bytes":tx.data().as_slice().len(),
         "args_sha256":sha(&args),"args_bytes":args.len()});
+    let instructions: u64 = vm.instructions.values().sum();
+    let calls: u64 = vm.syscalls.values().sum();
+    let surcharge: u64 = vm.pcs.values().map(|pc| pc.synchronous_syscall_cycles).sum();
     let group = json!({"exit":exit,"group_cycles":trace.authoritative_cycles.unwrap(),"transaction_cycles":whole.ok(),
+        "instructions":instructions,"syscall_count":calls,"syscalls":vm.syscalls,"synchronous_syscall_cycles":surcharge,
         "stack_bytes":vm.observed_stack_bytes,"touched_bytes":vm.touched_guest_page_bytes,
         "script_hash":hex::encode(selected.calc_script_hash().as_slice())});
     (fixture, group)

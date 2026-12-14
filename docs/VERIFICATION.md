@@ -49,7 +49,7 @@ including repeated invocations, sorted independently of worker scheduling.
 One legacy `data` probe produced a write-on-executable-page fault in both
 guests. It contributes no verdict or cycle sample. Across the remaining
 12,893 invocations, Rust used 203,671,738 debugger cycles and CellScript
-436,857,269. These totals weight the upstream corpus as executed.
+262,616,484. These totals weight the upstream corpus as executed.
 
 The gate also runs the eight original suites with `DEADLINE_LOCK_BINARY`
 set directly to the rebuilt CellScript ELF. This gives 831 passes and
@@ -65,7 +65,7 @@ script behavior outside node-valid balances. The harness uses always-success
 peers for isolation. Maximum observed stack was 1,328 bytes for Rust and
 4,160 for CellScript. Both touched at most 24,576 guest page bytes.
 These are sample peaks. Code Cell capacity estimates assume 61 overhead
-bytes and no Type script, yielding 9,493 versus 12,709 CKB. These are
+bytes and no Type script, yielding 9,493 versus 11,293 CKB. These are
 occupied-capacity estimates, not fees.
 
 The Lock sources span 605 Rust and 245 CellScript physical lines including

@@ -30,6 +30,9 @@ or endorsement.
   **12,893 identical numeric exits** across 11,650 distinct fixture and group
   index pairs. All 8,788 refusals match, covering codes 10 through 24.
   A VM0 execution fault occurred on both sides and is reported separately.
+- [Context read measurements](docs/CONTEXT_READS.md) across the full corpus show
+  a 39.9% drop in guest cycles with unchanged Lock source. The ratio to Rust
+  fell from 2.145 to 1.289.
 - [31 focused Data2 comparisons](docs/results.json) cover authority,
   overflow, token extensions, group consistency, the return fee boundary
   and raw witnesses. [Compiler evidence](docs/compiler.json) records

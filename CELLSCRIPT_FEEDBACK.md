@@ -1,8 +1,8 @@
 # CellScript feedback register
 
-## Default Lock at [246a0694](compiler.rev)
+## Default Lock at [7934bf2c](compiler.rev)
 
-The [Lock](src/session.cell) maps 15 named errors in the upstream order. The original eight suites give 831 passes and 148 skips on each ELF. The [debugger corpus](docs/observations.json) has zero exit differences. The [signed replay](research/admission/) uses that same ELF in both assurance modes. Cost remains an open concern. Debugger cycles total 436,857,269 versus Rust's 203,671,738. Observed CellScript stack decreased from 6,160 to 4,160 bytes.
+The [Lock](src/session.cell) maps 15 named errors in the upstream order. The original eight suites give 831 passes and 148 skips on each ELF. The [debugger corpus](docs/observations.json) has zero exit differences. The [signed replay](research/admission/) uses that same ELF in both assurance modes. The [context read experiment](docs/CONTEXT_READS.md) cut cycles from 436,857,269 to 262,616,484. Rust used 203,671,738. The 4,160-byte native stack peak and 259,842 ECALLs still exceed the Rust peaks and counts of 1,328 and 190,883. Investigate temporary storage and repeated source scans on the 16-token return without changing rejection order.
 
 ## Authoring v16 · Migration evidence
 

@@ -16,5 +16,6 @@ hex = "0.4"
 
 cellscript-artifact-checker = { path = ".deps/cellscript/crates/cellscript-artifact-checker" }
 [dev-dependencies]
+ckb-mock-tx-types = "=1.1.1"
 ckb-testtool = "=1.1.1"
 ckb-vm = "=0.24.14"

@@ -321,6 +321,7 @@ dependencies = [
  "camino",
  "cellscript",
  "cellscript-artifact-checker",
+ "ckb-mock-tx-types",
  "ckb-testtool",
  "ckb-vm",
  "hex",
