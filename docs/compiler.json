@@ -8,7 +8,7 @@
     "typed_semantics": "verified",
     "version": "0.33.0-alpha.2"
   },
-  "compiler": "7934bf2cdd4f324ccecf14509ee28baea7f1cd21",
+  "compiler": "43aa64eeb9edc2f0a9a4cc054c4c3f683c273934",
   "covered_runtime_features": [
     "ckb-serialized-script-read",
     "ckb-source-cell-fields",
@@ -206,8 +206,8 @@
     "lifecycle_ops": [],
     "process_ops": []
   },
-  "elf_bytes": 11232,
-  "elf_sha256": "6237b3db2ca10bf272ece31a671c9bb326d8608a8b21f0de8596992d34c49864",
+  "elf_bytes": 11112,
+  "elf_sha256": "63462c7a2af58ad03a3f63bcadf2b57a3a1c0dd55ab8f17badff2c2175b9fa3a",
   "entry": "session",
   "failure_abi": {
     "assignments": [

@@ -1,7 +1,7 @@
 {
   "selection_sha256": "7df184e349a6b2e7e6f6637a2a874df422e173c1eecd69756ea37476d69c8636",
-  "profile_sha256": "a9a12ae062e261c884934d8188dcb36fa559ae49d1900de36416741cabaf58e7",
-  "elf_sha256": "6237b3db2ca10bf272ece31a671c9bb326d8608a8b21f0de8596992d34c49864",
+  "profile_sha256": "93443ff5e8336e984dae08c95a2bab5af9be424ca265767a3ad6ca360effb9c3",
+  "elf_sha256": "63462c7a2af58ad03a3f63bcadf2b57a3a1c0dd55ab8f17badff2c2175b9fa3a",
   "all": {
     "count": 12893,
     "rust": {
@@ -21,16 +21,16 @@
       }
     },
     "native": {
-      "cycles": 262616484,
-      "instructions": 49731763,
-      "syscall_count": 259842,
-      "synchronous_syscall_cycles": 1449942,
-      "stack_bytes": 4160,
-      "touched_bytes": 24576,
+      "cycles": 250804287,
+      "instructions": 49362435,
+      "syscall_count": 236433,
+      "synchronous_syscall_cycles": 1559352,
+      "stack_bytes": 2864,
+      "touched_bytes": 20480,
       "syscalls": {
         "93": 12893,
         "2062": 5026,
-        "2081": 226612,
+        "2081": 203203,
         "2083": 9031,
         "2092": 6280
       }
@@ -56,16 +56,16 @@
         }
       },
       "native": {
-        "cycles": 103360218,
-        "instructions": 19931294,
-        "syscall_count": 106220,
-        "synchronous_syscall_cycles": 560544,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 98629727,
+        "instructions": 19808696,
+        "syscall_count": 96712,
+        "synchronous_syscall_cycles": 593890,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 4105,
           "2062": 2384,
-          "2081": 93409,
+          "2081": 83901,
           "2083": 3549,
           "2092": 2773
         }
@@ -86,11 +86,11 @@
         }
       },
       "native": {
-        "cycles": 5927031,
-        "instructions": 179638,
+        "cycles": 5861779,
+        "instructions": 167774,
         "syscall_count": 2966,
         "synchronous_syscall_cycles": 64342,
-        "stack_bytes": 2416,
+        "stack_bytes": 1856,
         "touched_bytes": 20480,
         "syscalls": {
           "93": 1483,
@@ -114,15 +114,15 @@
         }
       },
       "native": {
-        "cycles": 14798836,
-        "instructions": 2415710,
-        "syscall_count": 13679,
-        "synchronous_syscall_cycles": 89458,
-        "stack_bytes": 2576,
+        "cycles": 13911002,
+        "instructions": 2390880,
+        "syscall_count": 11932,
+        "synchronous_syscall_cycles": 97814,
+        "stack_bytes": 2016,
         "touched_bytes": 20480,
         "syscalls": {
           "93": 1185,
-          "2081": 12494
+          "2081": 10747
         }
       }
     },
@@ -145,16 +145,16 @@
         }
       },
       "native": {
-        "cycles": 11397882,
-        "instructions": 2209089,
-        "syscall_count": 11688,
-        "synchronous_syscall_cycles": 61732,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 10847496,
+        "instructions": 2195214,
+        "syscall_count": 10589,
+        "synchronous_syscall_cycles": 62378,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 455,
           "2062": 455,
-          "2081": 10337,
+          "2081": 9238,
           "2083": 242,
           "2092": 199
         }
@@ -179,16 +179,16 @@
         }
       },
       "native": {
-        "cycles": 40708580,
-        "instructions": 8651082,
-        "syscall_count": 40705,
-        "synchronous_syscall_cycles": 201500,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 39509937,
+        "instructions": 8616115,
+        "syscall_count": 38203,
+        "synchronous_syscall_cycles": 234092,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 1251,
           "2062": 1251,
-          "2081": 36171,
+          "2081": 33669,
           "2083": 1384,
           "2092": 648
         }
@@ -212,15 +212,15 @@
         }
       },
       "native": {
-        "cycles": 28659145,
-        "instructions": 5572165,
-        "syscall_count": 27259,
-        "synchronous_syscall_cycles": 149188,
-        "stack_bytes": 4112,
-        "touched_bytes": 24576,
+        "cycles": 27122171,
+        "instructions": 5517673,
+        "syscall_count": 24249,
+        "synchronous_syscall_cycles": 165674,
+        "stack_bytes": 2816,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 1505,
-          "2081": 23425,
+          "2081": 20415,
           "2083": 1703,
           "2092": 626
         }
@@ -245,16 +245,16 @@
         }
       },
       "native": {
-        "cycles": 2387946,
-        "instructions": 467739,
-        "syscall_count": 2256,
-        "synchronous_syscall_cycles": 12780,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 2256845,
+        "instructions": 461555,
+        "syscall_count": 2006,
+        "synchronous_syscall_cycles": 13618,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 127,
           "2062": 4,
-          "2081": 1984,
+          "2081": 1734,
           "2083": 16,
           "2092": 125
         }
@@ -279,16 +279,16 @@
         }
       },
       "native": {
-        "cycles": 5635455,
-        "instructions": 1093671,
-        "syscall_count": 5905,
-        "synchronous_syscall_cycles": 29938,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 5438260,
+        "instructions": 1087816,
+        "syscall_count": 5505,
+        "synchronous_syscall_cycles": 32066,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 200,
           "2062": 200,
-          "2081": 5232,
+          "2081": 4832,
           "2083": 125,
           "2092": 148
         }
@@ -313,16 +313,16 @@
         }
       },
       "native": {
-        "cycles": 6558213,
-        "instructions": 1414141,
-        "syscall_count": 6380,
-        "synchronous_syscall_cycles": 36452,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 6202473,
+        "instructions": 1406313,
+        "syscall_count": 5676,
+        "synchronous_syscall_cycles": 33520,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 217,
           "2062": 217,
-          "2081": 5491,
+          "2081": 4787,
           "2083": 184,
           "2092": 271
         }
@@ -347,16 +347,16 @@
         }
       },
       "native": {
-        "cycles": 18352764,
-        "instructions": 3452078,
-        "syscall_count": 18055,
-        "synchronous_syscall_cycles": 102130,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 17411147,
+        "instructions": 3417647,
+        "syscall_count": 16206,
+        "synchronous_syscall_cycles": 111908,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 945,
           "2062": 274,
-          "2081": 16338,
+          "2081": 14489,
           "2083": 332,
           "2092": 166
         }
@@ -381,16 +381,16 @@
         }
       },
       "native": {
-        "cycles": 10571680,
-        "instructions": 2098294,
-        "syscall_count": 10036,
-        "synchronous_syscall_cycles": 62092,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 10040004,
+        "instructions": 2077343,
+        "syscall_count": 9005,
+        "synchronous_syscall_cycles": 65778,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 528,
           "2062": 133,
-          "2081": 8393,
+          "2081": 7362,
           "2083": 150,
           "2092": 832
         }
@@ -415,16 +415,16 @@
         }
       },
       "native": {
-        "cycles": 3396022,
-        "instructions": 753223,
-        "syscall_count": 3243,
-        "synchronous_syscall_cycles": 19516,
-        "stack_bytes": 4160,
-        "touched_bytes": 24576,
+        "cycles": 3194758,
+        "instructions": 748518,
+        "syscall_count": 2846,
+        "synchronous_syscall_cycles": 18200,
+        "stack_bytes": 2864,
+        "touched_bytes": 20480,
         "syscalls": {
           "93": 108,
           "2062": 108,
-          "2081": 2762,
+          "2081": 2365,
           "2083": 62,
           "2092": 203
         }
@@ -447,15 +447,15 @@
         }
       },
       "native": {
-        "cycles": 4769665,
-        "instructions": 526801,
-        "syscall_count": 5035,
-        "synchronous_syscall_cycles": 28552,
-        "stack_bytes": 2608,
+        "cycles": 4541371,
+        "instructions": 515292,
+        "syscall_count": 4602,
+        "synchronous_syscall_cycles": 31730,
+        "stack_bytes": 2048,
         "touched_bytes": 20480,
         "syscalls": {
           "93": 433,
-          "2081": 3946,
+          "2081": 3513,
           "2083": 656
         }
       }
@@ -477,15 +477,15 @@
         }
       },
       "native": {
-        "cycles": 1836432,
-        "instructions": 328729,
-        "syscall_count": 1677,
-        "synchronous_syscall_cycles": 10834,
-        "stack_bytes": 2576,
+        "cycles": 1706230,
+        "instructions": 325084,
+        "syscall_count": 1421,
+        "synchronous_syscall_cycles": 11474,
+        "stack_bytes": 2016,
         "touched_bytes": 20480,
         "syscalls": {
           "93": 128,
-          "2081": 1549
+          "2081": 1293
         }
       }
     },
@@ -507,15 +507,15 @@
         }
       },
       "native": {
-        "cycles": 3574663,
-        "instructions": 531350,
-        "syscall_count": 3986,
-        "synchronous_syscall_cycles": 17562,
-        "stack_bytes": 2608,
+        "cycles": 3468213,
+        "instructions": 521456,
+        "syscall_count": 3797,
+        "synchronous_syscall_cycles": 19266,
+        "stack_bytes": 2048,
         "touched_bytes": 20480,
         "syscalls": {
           "93": 189,
-          "2081": 3039,
+          "2081": 2850,
           "2083": 536,
           "2092": 222
         }
@@ -539,15 +539,15 @@
         }
       },
       "native": {
-        "cycles": 681952,
-        "instructions": 106759,
-        "syscall_count": 752,
-        "synchronous_syscall_cycles": 3322,
-        "stack_bytes": 2608,
+        "cycles": 662874,
+        "instructions": 105059,
+        "syscall_count": 718,
+        "synchronous_syscall_cycles": 3602,
+        "stack_bytes": 2048,
         "touched_bytes": 20480,
         "syscalls": {
           "93": 34,
-          "2081": 559,
+          "2081": 525,
           "2083": 92,
           "2092": 67
         }

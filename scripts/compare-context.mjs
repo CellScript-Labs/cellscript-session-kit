@@ -4,14 +4,14 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 
-const [before, after = 'target/paired/profile.ndjson'] = process.argv.slice(2)
+const [before, after = 'target/paired/profile.ndjson', summary = 'docs/profile-before.json'] = process.argv.slice(2)
 const load = (path, summary) => {
   const raw = readFileSync(path, 'utf8')
   const expected = JSON.parse(readFileSync(summary))
   assert.equal(createHash('sha256').update(raw).digest('hex'), expected.profile_sha256)
   return raw.trim().split('\n').map(JSON.parse)
 }
-const baseline = load(before, 'docs/profile-before.json')
+const baseline = load(before, summary)
 const current = load(after, 'docs/profile.json')
 assert.equal(current.length, baseline.length)
 const changes = {}
@@ -30,3 +30,9 @@ for (const [i, row] of current.entries()) {
 console.table(changes)
 assert.equal(changes.cycles.lower, 12893)
 assert.equal(changes.touched_bytes.higher, 0)
+assert.equal(changes.syscall_count.higher, 0)
+assert.equal(changes.stack_bytes.higher, 0)
+if (summary === 'docs/profile-prefix.json') {
+  assert.equal(changes.stack_bytes.lower, 12893)
+  assert.equal(changes.syscall_count.lower, 11410)
+}

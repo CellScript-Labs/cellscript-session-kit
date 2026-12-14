@@ -1,44 +1,48 @@
 # Transaction context reads on the Session Lock
 
-The [same Lock](../src/session.cell) ran on the [earlier compiler](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9)
-and [the selected compiler](https://github.com/CellScript-Labs/CellScript/commit/7934bf2cdd4f324ccecf14509ee28baea7f1cd21).
+The [same Lock](../src/session.cell) ran on the [initial compiler](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9),
+the [prefix optimization](https://github.com/CellScript-Labs/CellScript/commit/7934bf2cdd4f324ccecf14509ee28baea7f1cd21) and the
+[selected compiler](https://github.com/CellScript-Labs/CellScript/commit/43aa64eeb9edc2f0a9a4cc054c4c3f683c273934).
 The Rust guest, upstream tests, fixture bytes, selected input indices and
-repetition counts stayed fixed. Both compiler runs returned the Rust numeric
+repetition counts stayed fixed. All three compiler runs returned the Rust numeric
 exit on all 12,893 invocations. The single VM0 fault in both guests has
 no numeric exit and is excluded from all totals.
 
-| Weighted corpus | Rust | Earlier | Selected |
-| --- | ---: | ---: | ---: |
-| Debugger cycles | 203,671,738 | 436,857,269 | 262,616,484 |
-| Cycles relative to Rust | 1.000 | 2.145 | 1.289 |
-| Instructions | 45,100,099 | 126,619,548 | 49,731,763 |
-| ECALL instructions including exit | 190,883 | 300,222 | 259,842 |
-| Peak observed stack in bytes | 1,328 | 4,224 | 4,160 |
-| Peak touched guest pages in bytes | 24,576 | 24,576 | 24,576 |
-| ELF bytes | 9,432 | 12,648 | 11,232 |
+| Weighted corpus | Rust | Initial | Prefix | Selected |
+| --- | ---: | ---: | ---: | ---: |
+| Debugger cycles | 203,671,738 | 436,857,269 | 262,616,484 | 250,804,287 |
+| Cycles relative to Rust | 1.000 | 2.145 | 1.289 | 1.231 |
+| Instructions | 45,100,099 | 126,619,548 | 49,731,763 | 49,362,435 |
+| ECALL instructions including exit | 190,883 | 300,222 | 259,842 | 236,433 |
+| Peak observed stack in bytes | 1,328 | 4,224 | 4,160 | 2,864 |
+| Peak touched guest pages in bytes | 24,576 | 24,576 | 24,576 | 20,480 |
+| ELF bytes | 9,432 | 12,648 | 11,232 | 11,112 |
 
-The 39.9% reduction covers all 4,105 successes and 8,788 rejections.
-Each invocation took fewer cycles. Instruction counts rose in 1,483
-early rejections. ECALL counts fell in the other 11,410 runs and were
-unchanged on those early rejections. Observed stack fell in 1,989 runs
-and stayed level elsewhere. No invocation touched more guest pages.
-The remaining peak stack is 3.13 times the Rust peak.
+The selected compiler used 42.6% fewer cycles than the initial build
+and 4.5% fewer than the prefix build. All 4,105 successes and 8,788
+rejections used fewer cycles and less stack than the prefix build.
+ECALL counts fell in 11,410 runs and stayed level in 1,483. Instructions
+fell in 12,021 runs, stayed level in 36 and rose in 836. No invocation
+touched more guest pages. The peak stack is still 2.16 times Rust's.
+The ECALL gap narrowed from 36.1% to 23.9%.
 
 ## How to reproduce
 
-Run the [normal checks](../README.md#reproduce) once. For the optional
-two-compiler experiment, use a full Git clone and then run
+Run the [normal checks](../README.md#reproduce) once. A full clone
+can rebuild both earlier versions in separate directories under `target/`.
 
 ```sh
-./scripts/context-baseline.sh
+./scripts/context-baseline.sh before
+./scripts/context-baseline.sh prefix
 ```
 
-The script takes the [previous project](https://github.com/CellScript-Labs/cellscript-session-kit/tree/bdfe15a7826ca306b795ebf244a256b33c04f640)
-into a separate directory under `target/`, verifies that the guest source
-is identical and runs the same instrumentation there. Each checkout uses
-one pinned compiler. The script verifies both complete trace digests before
-comparing each fixture, index, count, Rust trace and native exit.
-The [previous](profile-before.json) and [current](profile.json) summaries
+The script extracts the [initial project](https://github.com/CellScript-Labs/cellscript-session-kit/tree/bdfe15a7826ca306b795ebf244a256b33c04f640)
+or the [prefix project](https://github.com/CellScript-Labs/cellscript-session-kit/tree/c2009d21af218b8e92e077a07bec2d525c08efbf),
+verifies identical Lock source and runs the same instrumentation.
+Each checkout uses one pinned compiler. The script verifies complete
+trace digests before comparing each fixture, index, count, Rust trace
+and native exit. The [initial](profile-before.json),
+[prefix](profile-prefix.json) and [selected](profile.json) summaries
 also group measurements by exit code and syscall number.
 
 The debugger runs each invocation independently. The [tracer](../examples/profile-corpus.rs)
@@ -55,14 +59,14 @@ results give no bound on the cost of other transactions.
 The earlier runtime already cached byte ranges. A byte accessor in a
 loop does not imply an ECALL on every iteration. Checking a whole range
 once also removes repeated helper calls, lookups and loop instructions.
-The [compiler implementation](https://github.com/CellScript-Labs/CellScript/blob/7934bf2cdd4f324ccecf14509ee28baea7f1cd21/docs/CELLSCRIPT_BYTE_ACCESS.md#reusing-transaction-reads)
+The [compiler implementation](https://github.com/CellScript-Labs/CellScript/blob/43aa64eeb9edc2f0a9a4cc054c4c3f683c273934/docs/CELLSCRIPT_BYTE_ACCESS.md#reusing-transaction-reads)
 checks the full tagged source, field and accessible interval. A short
 range still runs the ordinary loop and can return on the first mismatch.
 Counting Cells still probes the end of the source.
 
 The following local trials used the same selection. Each row builds on
-the preceding row except where a trial was removed. Only the two
-published endpoints above are reproducible from the pinned commits.
+the preceding row except where a trial was removed. Only the three
+published versions above are reproducible from the pinned commits.
 
 | Trial | Cycles | ECALLs | Stack B | Touched B | ELF B |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -77,51 +81,61 @@ published endpoints above are reproducible from the pinned commits.
 | Reuse capacity after full scan | 272,491,278 | 259,842 | 4,224 | 28,672 | 13,576 |
 | Native 8-byte reads | 271,709,812 | 259,842 | 4,224 | 28,672 | 13,472 |
 | Exact 16-byte operands in two loads | 262,616,484 | 259,842 | 4,160 | 24,576 | 11,232 |
+| Reuse scalar and fixed-value pointer slots | 262,616,660 | 259,842 | 2,864 | 24,576 | 11,232 |
+| Retain input Lock hashes from the count | 253,156,383 | 236,433 | 2,864 | 20,480 | 11,864 |
+| Simplify Cell source decoding | 252,047,163 | 236,433 | 2,864 | 20,480 | 11,704 |
+| Loop over the four cache ways | 251,454,197 | 236,433 | 2,864 | 20,480 | 11,520 |
+| Share the Lock hash hit path | 250,804,287 | 236,433 | 2,864 | 20,480 | 11,112 |
 
 Script prefetch alone added 11,204 ECALLs. The extra hot cache cost
-48 stack bytes. The final version uses the existing cache allocation.
-The intermediate 4,096-byte page increase disappeared in the selected
-build. Trial deltas depend on their order and include code layout effects.
+48 stack bytes. The selected version uses the existing cache allocation.
+Reusing slots saved 1,296 peak stack bytes but added 176 cycles across
+the corpus. Caching the first two transaction input Lock hashes during a
+complete count saved 23,409 ECALLs. It initially increased costs for
+1,483 early rejections. Sharing the hit path in the Lock hash helper
+removed this regression. Trial deltas depend on their order and include
+code layout effects.
 
 ## Fixed Data2 paths
 
 These 31 checks form a separate experiment. Total group cycles were
-564,628 for Rust, 1,137,595 earlier and 625,269 with the selected compiler.
-The native stack peak on these paths was 4,160 bytes in both builds.
-Each pair below shows earlier → selected. The full [earlier](results-before.json)
-and [selected](results.json) rows include Rust traces, fixture hashes
-and whole-transaction cycles on success.
+564,628 for Rust, 1,137,595 initially, 625,269 for the prefix build
+and 593,437 for the selected build. Native stack peaked at 4,160 bytes
+in the first two builds and 2,864 in the last. Each pair below shows
+prefix → selected. The [initial](results-before.json),
+[prefix](results-prefix.json) and [selected](results.json) rows include
+Rust traces, fixture hashes and whole-transaction cycles on success.
 
 | Case | Exit | Rust cycles | Native cycles | Instructions | ECALLs | Stack B |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| owner | 0 | 8085 | 13392 → 8092 | 2942 → 705 | 9 → 8 | 2560 → 2560 |
-| open | 0 | 17292 | 28975 → 18190 | 7387 → 2797 | 23 → 20 | 4128 → 4112 |
-| capped | 0 | 20475 | 47600 → 22904 | 15456 → 4427 | 28 → 23 | 4160 → 4160 |
-| short | 10 | 3591 | 4288 → 3994 | 110 → 121 | 2 → 2 | 2416 → 2416 |
-| long | 10 | 3592 | 4288 → 3995 | 110 → 121 | 2 → 2 | 2416 → 2416 |
-| missing | 11 | 7635 | 12590 → 10227 | 2367 → 1538 | 10 → 9 | 2560 → 2560 |
-| second-young | 14 | 12569 | 23618 → 15842 | 6110 → 2587 | 17 → 16 | 4112 → 4112 |
-| absolute | 14 | 10398 | 18752 → 11712 | 4909 → 1783 | 12 → 11 | 4112 → 4112 |
-| above-limit | 12 | 20470 | 47551 → 22855 | 15433 → 4404 | 28 → 23 | 4160 → 4160 |
-| capacity-overflow | 15 | 14763 | 24877 → 16077 | 6253 → 2708 | 19 → 16 | 4128 → 4112 |
-| wrong-recipient | 13 | 18858 | 34566 → 20146 | 9926 → 3784 | 24 → 20 | 4160 → 4160 |
-| split | 16 | 19100 | 33341 → 19128 | 9306 → 3266 | 24 → 20 | 4160 → 4160 |
-| key-growth | 17 | 20412 | 45954 → 21730 | 14641 → 4081 | 28 → 22 | 4160 → 4160 |
-| token-open | 0 | 19946 | 46963 → 22208 | 14951 → 4289 | 29 → 22 | 4160 → 4160 |
-| token | 0 | 28554 | 79917 → 31082 | 28995 → 7019 | 39 → 29 | 4160 → 4160 |
-| token-extension | 0 | 28554 | 79918 → 31084 | 28995 → 7020 | 39 → 29 | 4160 → 4160 |
-| token-change-wide | 19 | 17418 | 39084 → 19848 | 11935 → 3611 | 25 → 20 | 4160 → 4160 |
-| token-short | 19 | 10738 | 23689 → 12554 | 7149 → 2206 | 13 → 11 | 2560 → 2560 |
-| token-above | 20 | 28554 | 79870 → 31035 | 28973 → 6997 | 39 → 29 | 4160 → 4160 |
-| token-overflow | 15 | 13480 | 32973 → 17978 | 9958 → 3686 | 21 → 16 | 2624 → 2560 |
-| token-second-foreign | 18 | 12455 | 30665 → 16504 | 9272 → 3197 | 19 → 15 | 2624 → 2560 |
-| return | 0 | 13791 | 21326 → 13398 | 4930 → 1854 | 17 → 14 | 2608 → 2608 |
-| return-open | 0 | 13592 | 21303 → 13375 | 4923 → 1847 | 17 → 14 | 2608 → 2608 |
-| return-young | 21 | 7775 | 11495 → 8973 | 1960 → 1094 | 9 → 8 | 2608 → 2608 |
-| return-fee | 24 | 13791 | 21298 → 13370 | 4916 → 1840 | 17 → 14 | 2608 → 2608 |
-| return-wrong | 23 | 11646 | 15782 → 12099 | 2916 → 1685 | 14 → 12 | 2608 → 2608 |
-| return-foreign | 22 | 8839 | 13719 → 10441 | 2891 → 1616 | 10 → 9 | 2576 → 2576 |
-| return-token-open | 0 | 15676 | 36215 → 16377 | 11194 → 3075 | 22 → 15 | 2624 → 2608 |
-| return-token-less | 23 | 15308 | 35623 → 16287 | 11137 → 3023 | 21 → 15 | 2624 → 2608 |
-| return-token-16 | 0 | 72935 | 141322 → 85899 | 34727 → 15994 | 143 → 102 | 2624 → 2608 |
-| return-16 | 0 | 54336 | 66641 → 57865 | 8785 → 6052 | 92 → 86 | 2608 → 2608 |
+| owner | 0 | 8085 | 8092 → 7574 | 705 → 689 | 8 → 7 | 2560 → 2000 |
+| open | 0 | 17292 | 18190 → 17162 | 2797 → 2764 | 20 → 18 | 4112 → 2816 |
+| capped | 0 | 20475 | 22904 → 21362 | 4427 → 4386 | 23 → 20 | 4160 → 2864 |
+| short | 10 | 3591 | 3994 → 3950 | 121 → 113 | 2 → 2 | 2416 → 1856 |
+| long | 10 | 3592 | 3995 → 3951 | 121 → 113 | 2 → 2 | 2416 → 1856 |
+| missing | 11 | 7635 | 10227 → 9187 | 1538 → 1508 | 9 → 7 | 2560 → 2000 |
+| second-young | 14 | 12569 | 15842 → 14787 | 2587 → 2540 | 16 → 14 | 4112 → 2816 |
+| absolute | 14 | 10398 | 11712 → 10658 | 1783 → 1745 | 11 → 9 | 4112 → 2816 |
+| above-limit | 12 | 20470 | 22855 → 21313 | 4404 → 4363 | 23 → 20 | 4160 → 2864 |
+| capacity-overflow | 15 | 14763 | 16077 → 15022 | 2708 → 2661 | 16 → 14 | 4112 → 2816 |
+| wrong-recipient | 13 | 18858 | 20146 → 19118 | 3784 → 3751 | 20 → 18 | 4160 → 2864 |
+| split | 16 | 19100 | 19128 → 18100 | 3266 → 3233 | 20 → 18 | 4160 → 2864 |
+| key-growth | 17 | 20412 | 21730 → 20192 | 4081 → 4042 | 22 → 19 | 4160 → 2864 |
+| token-open | 0 | 19946 | 22208 → 21180 | 4289 → 4256 | 22 → 20 | 4160 → 2864 |
+| token | 0 | 28554 | 31082 → 28492 | 7019 → 6948 | 29 → 24 | 4160 → 2864 |
+| token-extension | 0 | 28554 | 31084 → 28494 | 7020 → 6949 | 29 → 24 | 4160 → 2864 |
+| token-change-wide | 19 | 17418 | 19848 → 18798 | 3611 → 3568 | 20 → 18 | 4160 → 2864 |
+| token-short | 19 | 10738 | 12554 → 11500 | 2206 → 2168 | 11 → 9 | 2560 → 2000 |
+| token-above | 20 | 28554 | 31035 → 28445 | 6997 → 6926 | 29 → 24 | 4160 → 2864 |
+| token-overflow | 15 | 13480 | 17978 → 16923 | 3686 → 3639 | 16 → 14 | 2560 → 2000 |
+| token-second-foreign | 18 | 12455 | 16504 → 15449 | 3197 → 3150 | 15 → 13 | 2560 → 2000 |
+| return | 0 | 13791 | 13398 → 12850 | 1854 → 1826 | 14 → 13 | 2608 → 2048 |
+| return-open | 0 | 13592 | 13375 → 12827 | 1847 → 1819 | 14 → 13 | 2608 → 2048 |
+| return-young | 21 | 7775 | 8973 → 8431 | 1094 → 1073 | 8 → 7 | 2608 → 2048 |
+| return-fee | 24 | 13791 | 13370 → 12822 | 1840 → 1812 | 14 → 13 | 2608 → 2048 |
+| return-wrong | 23 | 11646 | 12099 → 11555 | 1685 → 1659 | 12 → 11 | 2608 → 2048 |
+| return-foreign | 22 | 8839 | 10441 → 9401 | 1616 → 1586 | 9 → 7 | 2576 → 2016 |
+| return-token-open | 0 | 15676 | 16377 → 15829 | 3075 → 3047 | 15 → 14 | 2608 → 2048 |
+| return-token-less | 23 | 15308 | 16287 → 15739 | 3023 → 2995 | 15 → 14 | 2608 → 2048 |
+| return-token-16 | 0 | 72935 | 85899 → 85180 | 15994 → 15757 | 102 → 101 | 2608 → 2048 |
+| return-16 | 0 | 54336 | 57865 → 57146 | 6052 → 5815 | 86 → 85 | 2608 → 2048 |

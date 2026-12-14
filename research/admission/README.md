@@ -11,7 +11,7 @@ prerequisites in [the README](../../README.md), run
 The script verifies both dependency revisions and checks the
 frozen package, generates TypeScript builders, compares the resulting
 [evidence](evidence.json) and replays the [signed transactions](../../docs/signed.json).
-The checked package and the paired suite emit the same 11,232 bytes.
+The checked package and the paired suite emit the same 11,112 bytes.
 The [earlier receipt](signed.json) records a separate compiler study.
 Both assurance
 modes reconstructed all five eligible transactions byte for byte.

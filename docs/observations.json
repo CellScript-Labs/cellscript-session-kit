@@ -4,7 +4,7 @@
   "measured": 12893,
   "distinct_fixture_and_index": 11650,
   "selection_sha256": "7df184e349a6b2e7e6f6637a2a874df422e173c1eecd69756ea37476d69c8636",
-  "observation_sha256": "8c96a5e41b2c43e95c76aed0f2936ca2a96876428f6e1f3e59b1182434809093",
+  "observation_sha256": "7140bd78861e0b7debd5929f92b1c0b162c33d21da868a2801b1c4514b54e60f",
   "accepted": 4105,
   "rejected": 8788,
   "differing_exit": 0,
@@ -198,6 +198,6 @@
   },
   "cumulative_debugger_cycles": {
     "rust": 203671738,
-    "cellscript": 262616484
+    "cellscript": 250804287
   }
 }
