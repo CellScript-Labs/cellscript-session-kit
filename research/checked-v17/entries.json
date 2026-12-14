@@ -1,0 +1,20 @@
+[
+  {
+    "path": "src/session.cell",
+    "kind": "lock",
+    "name": "session",
+    "entry": "src_session.cell-session",
+    "scope": "session-kit",
+    "bytes": 11112,
+    "elf": "63462c7a2af58ad03a3f63bcadf2b57a3a1c0dd55ab8f17badff2c2175b9fa3a",
+    "effects": "9dbc04994fb9fa1111190f769722a37cde27a3bad81c195ac252f3e16fda8306",
+    "plans": 87,
+    "proof": "95ce570db4acba002759b61867bc792d701c3ba0ef6091b027604f572fb5195b",
+    "selectors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  }
+]

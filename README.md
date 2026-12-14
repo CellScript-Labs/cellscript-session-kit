@@ -1,5 +1,7 @@
 # Session Kit in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 1 entry and 87 proof records in each admission mode. Both modes passed 3 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **[0.40 default Lock](src/session.cell)** · The original eight suites pass with both programs. Every measured refusal returns the original error.
 
 An independent Grand Translation research implementation of Luong Thanh Tung's
