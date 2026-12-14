@@ -25,6 +25,9 @@ or endorsement.
 
 ## Results
 
+- [Fresh 0.40 signed replay](research/context-reads/) committed 12 transactions
+  and matched 19 refusals. Both SDK modes admitted all 5 native spends.
+
 - [Eight upstream suites](docs/observations.json) passed 831 tests on the
   Linux Rust reference and again on CellScript with 148 skipped in each run. The paired debugger observed
   **12,893 identical numeric exits** across 11,650 distinct fixture and group
