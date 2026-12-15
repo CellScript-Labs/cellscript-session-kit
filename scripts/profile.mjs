@@ -19,6 +19,14 @@ for (const row of rows) {
   seen.add(key)
   assert(row.count > 0 && Number.isSafeInteger(row.count))
   assert.equal(row.rust.exit, row.native.exit)
+  // The paired deployment preserves the reference dep and appends one
+  // packed CellDep (32-byte hash, 4-byte index, 1-byte dependency kind).
+  assert(Number.isSafeInteger(row.rust.tx_bytes) && row.rust.tx_bytes > 0)
+  assert.equal(row.native.tx_bytes, row.rust.tx_bytes + 37)
+  for (const field of ['witness_vector_bytes', 'witness_payload_bytes']) {
+    assert(Number.isSafeInteger(row.rust[field]) && row.rust[field] >= 0)
+    assert.equal(row.native[field], row.rust[field])
+  }
   for (let i = 0; i < row.count; i++) ids.push(key)
   for (const group of [all, byExit[row.rust.exit] ??= {}]) {
     group.count = (group.count ?? 0) + row.count
@@ -26,10 +34,13 @@ for (const row of rows) {
       const m = row[side]
       assert.equal(Object.values(m.syscalls).reduce((a, b) => a + b, 0), m.syscall_count)
       const total = group[side] ??= {}
-      for (const name of ['cycles', 'instructions', 'syscall_count', 'synchronous_syscall_cycles']) {
+      for (const name of ['cycles', 'tx_bytes', 'witness_vector_bytes', 'witness_payload_bytes', 'instructions', 'syscall_count', 'synchronous_syscall_cycles']) {
         total[name] = (total[name] ?? 0) + m[name] * row.count
       }
       for (const name of ['stack_bytes', 'touched_bytes']) total[name] = Math.max(total[name] ?? 0, m[name])
+      for (const name of ['tx_bytes', 'witness_vector_bytes', 'witness_payload_bytes', 'cycles', 'instructions', 'syscall_count']) {
+        total['max_' + name] = Math.max(total['max_' + name] ?? 0, m[name])
+      }
       const calls = total.syscalls ??= {}
       for (const [id, n] of Object.entries(m.syscalls)) calls[id] = (calls[id] ?? 0) + n * row.count
     }

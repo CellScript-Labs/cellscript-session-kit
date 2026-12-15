@@ -1,6 +1,6 @@
 # Transaction context reads on the Session Lock
 
-The [same Lock](../src/session.cell) ran on the [initial compiler](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9),
+The [original Lock](https://github.com/CellScript-Labs/cellscript-session-kit/blob/1649c49656134f1368a9a23fb8143ebdb151a049/src/session.cell) ran on the [initial compiler](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9),
 the [prefix optimization](https://github.com/CellScript-Labs/CellScript/commit/7934bf2cdd4f324ccecf14509ee28baea7f1cd21) and the
 [selected compiler](https://github.com/CellScript-Labs/CellScript/commit/43aa64eeb9edc2f0a9a4cc054c4c3f683c273934).
 The Rust guest, upstream tests, fixture bytes, selected input indices and
@@ -26,6 +26,31 @@ fell in 12,021 runs, stayed level in 36 and rose in 836. No invocation
 touched more guest pages. The peak stack is still 2.16 times Rust's.
 The ECALL gap narrowed from 36.1% to 23.9%.
 
+## Current v17 replay
+
+The [current Lock](../src/session.cell) derives byte widths from fixed records.
+The [pinned compiler](../compiler.rev) produced the same 11,112-byte ELF for
+the manual and typed layouts. We replayed 11,650 distinct fixture/index pairs
+with the original weights and debugger observations. The [profile](profile.json)
+matches every earlier numeric exit, cycle count, instruction count, syscall
+histogram and memory observation. The replay reuses the recorded inputs.
+
+| 12,893 measured invocations | Rust total | CellScript total | Rust peak | CellScript peak |
+| --- | ---: | ---: | ---: | ---: |
+| Cycles | 203,671,738 | 250,804,287 | 72,736 | 85,151 |
+| Instructions | 45,100,099 | 49,362,435 | 13,513 | 15,745 |
+| ECALLs | 190,883 | 236,433 | 91 | 101 |
+| Serialized transaction bytes | 9,921,131 | 10,398,172 | 3,243 | 3,280 |
+| Packed witness vector bytes | 364,355 | 364,355 | 378 | 378 |
+| Witness payload bytes | 246,007 | 246,007 | 350 | 350 |
+
+The [substitution harness](../examples/support/substitute.rs) keeps the original
+code dependency for other groups and appends a CellDep for the tested Lock.
+That accounts for all 37 additional bytes per invocation. A deployment that
+replaces a code dependency can have different transaction sizes. Both witness
+measurements match in each pair. Totals sum invocations, including repeated
+transactions and rejections. They do not estimate fees paid on chain.
+
 ## How to reproduce
 
 Run the [normal checks](../README.md#reproduce) once. A full clone
@@ -38,7 +63,7 @@ can rebuild both earlier versions in separate directories under `target/`.
 
 The script extracts the [initial project](https://github.com/CellScript-Labs/cellscript-session-kit/tree/bdfe15a7826ca306b795ebf244a256b33c04f640)
 or the [prefix project](https://github.com/CellScript-Labs/cellscript-session-kit/tree/c2009d21af218b8e92e077a07bec2d525c08efbf),
-verifies identical Lock source and runs the same instrumentation.
+checks the source against the pinned historical Lock and uses its trace producer.
 Each checkout uses one pinned compiler. The script verifies complete
 trace digests before comparing each fixture, index, count, Rust trace
 and native exit. The [initial](profile-before.json),

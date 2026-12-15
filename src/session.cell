@@ -21,10 +21,39 @@ error SessionError {
     ReturnFeeExceeded = 24,
 }
 
+// Packed sizes describe the upstream wire, independent of guest alignment.
+// Only the optional suffixes selected by the actual args extent may be read.
+struct SessionWire has fixed, serializable {
+    owner: Hash,
+    key: Hash,
+    capacity_limit: u64,
+    interval: u64,
+}
+
+struct TokenWire has fixed, serializable {
+    session: SessionWire,
+    asset: Hash,
+    token_limit: u128,
+}
+
 const ARGS: u64 = 53;
+const HASH_BYTES: u64 = encoded_size::<Hash>();
+const WORD_BYTES: u64 = encoded_size::<u64>();
+const AMOUNT_BYTES: u64 = encoded_size::<u128>();
 const OWNER: u64 = 0;
-const KEY: u64 = 32;
-const TOKEN: u64 = 80;
+const KEY: u64 = OWNER + HASH_BYTES;
+const CAPACITY_LIMIT: u64 = KEY + HASH_BYTES;
+const INTERVAL: u64 = CAPACITY_LIMIT + WORD_BYTES;
+const BASE: u64 = encoded_size::<SessionWire>();
+const CKB_RECIPIENT: u64 = BASE + HASH_BYTES;
+const TOKEN: u64 = BASE;
+const TOKEN_LIMIT: u64 = TOKEN + HASH_BYTES;
+const TOKEN_BASE: u64 = encoded_size::<TokenWire>();
+const TOKEN_RECIPIENT: u64 = TOKEN_BASE + HASH_BYTES;
+const BASE_DEADLINE: u64 = BASE + WORD_BYTES;
+const CKB_RECIPIENT_DEADLINE: u64 = CKB_RECIPIENT + WORD_BYTES;
+const TOKEN_DEADLINE: u64 = TOKEN_BASE + WORD_BYTES;
+const TOKEN_RECIPIENT_DEADLINE: u64 = TOKEN_RECIPIENT + WORD_BYTES;
 const VALUE: u64 = 72057594037927936;
 const METRIC: u64 = 2305843009213693952;
 const MAX_TIME: u64 = 34359738368;
@@ -33,7 +62,7 @@ const RETURN_FEE: u64 = 100000;
 fn matches_arg(offset: u64, candidate: Hash) -> bool {
     let bytes = candidate.0;
     let first = source::group_input(0);
-    for i in 0..32 {
+    for i in 0..HASH_BYTES {
         if ckb::cell_lock_u8(first, ARGS + offset + i) != bytes[i] as u64 { return false; }
     }
     return true;
@@ -42,7 +71,7 @@ fn matches_arg(offset: u64, candidate: Hash) -> bool {
 fn word(offset: u64) -> u64 {
     let first = source::group_input(0);
     let mut number: u64 = 0;
-    for i in 0..8 {
+    for i in 0..WORD_BYTES {
         number = number * 256 + ckb::cell_lock_u8(first, ARGS + offset + 7 - i);
     }
     return number;
@@ -92,8 +121,8 @@ fn valid_return(token: bool, tokens: u128) -> bool {
     if ckb::cell_has_type(out) {
         if !token { return false; }
         if !matches_arg(TOKEN, ckb::cell_type_hash(out)) { return false; }
-        if ckb::cell_data_size(out) != 16 { return false; }
-        if amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, 8)) < tokens { return false; }
+        if ckb::cell_data_size(out) != AMOUNT_BYTES { return false; }
+        if amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, WORD_BYTES)) < tokens { return false; }
     } else {
         if tokens != 0 || ckb::cell_data_size(out) != 0 { return false; }
     }
@@ -105,8 +134,8 @@ fn key_tokens(inputs: u64) -> u128 {
     for i in 0..inputs {
         let item = source::input(i);
         if matches_arg(KEY, ckb::cell_lock_hash(item)) && ckb::cell_has_type(item) {
-            if matches_arg(TOKEN, ckb::cell_type_hash(item)) && ckb::cell_data_size(item) >= 16 {
-                total = add_tokens(total, amount(ckb::cell_data_u64_le(item, 0), ckb::cell_data_u64_le(item, 8)));
+            if matches_arg(TOKEN, ckb::cell_type_hash(item)) && ckb::cell_data_size(item) >= AMOUNT_BYTES {
+                total = add_tokens(total, amount(ckb::cell_data_u64_le(item, 0), ckb::cell_data_u64_le(item, WORD_BYTES)));
             }
         }
     }
@@ -114,7 +143,7 @@ fn key_tokens(inputs: u64) -> u128 {
 }
 
 fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u128) -> bool {
-    let interval = word(72);
+    let interval = word(INTERVAL);
     if interval > 0 {
         for i in 0..count {
             let actual = ckb::input_since_at(source::group_input(i));
@@ -138,8 +167,8 @@ fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u128) -> 
             if ckb::cell_has_type(out) {
                 require token else SessionError::TypedCell;
                 require matches_arg(TOKEN, ckb::cell_type_hash(out)) else SessionError::TypedCell;
-                require ckb::cell_data_size(out) == 16 else SessionError::TokenData;
-                token_change = amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, 8));
+                require ckb::cell_data_size(out) == AMOUNT_BYTES else SessionError::TokenData;
+                token_change = amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, WORD_BYTES));
             }
             change = ckb::cell_capacity(out);
         } else if recipient > 0 {
@@ -149,8 +178,8 @@ fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u128) -> 
                 key_out += payment;
                 if token && ckb::cell_has_type(out) {
                     if matches_arg(TOKEN, ckb::cell_type_hash(out)) {
-                        require ckb::cell_data_size(out) >= 16 else SessionError::TokenData;
-                        key_token_out = add_tokens(key_token_out, amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, 8)));
+                        require ckb::cell_data_size(out) >= AMOUNT_BYTES else SessionError::TokenData;
+                        key_token_out = add_tokens(key_token_out, amount(ckb::cell_data_u64_le(out, 0), ckb::cell_data_u64_le(out, WORD_BYTES)));
                     }
                 }
             } else {
@@ -174,13 +203,13 @@ fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u128) -> 
         }
         require (key_out as u128) <= key_in else SessionError::KeyCellGrew;
     }
-    require within_limit(spent, change, word(64)) else SessionError::OutflowExceeded;
+    require within_limit(spent, change, word(CAPACITY_LIMIT)) else SessionError::OutflowExceeded;
     if token {
         if recipient > 0 {
             require key_token_out <= key_tokens(inputs) else SessionError::KeyCellGrew;
         }
         if tokens > token_change {
-            require tokens - token_change <= amount(word(112), word(120)) else SessionError::TokenOutflowExceeded;
+            require tokens - token_change <= amount(word(TOKEN_LIMIT), word(TOKEN_LIMIT + WORD_BYTES)) else SessionError::TokenOutflowExceeded;
         }
     }
     return true;
@@ -189,14 +218,17 @@ fn spend(count: u64, inputs: u64, recipient: u64, token: bool, tokens: u128) -> 
 fn authorize() -> bool {
     let first = source::group_input(0);
     let size = ckb::cell_lock_size(first) - ARGS;
-    let deadline = size == 88 || size == 120 || size == 136 || size == 168;
+    let deadline = size == BASE_DEADLINE || size == CKB_RECIPIENT_DEADLINE
+        || size == TOKEN_DEADLINE || size == TOKEN_RECIPIENT_DEADLINE;
     if !deadline {
-        require size == 80 || size == 112 || size == 128 || size == 160 else SessionError::BadArgs;
+        require size == BASE || size == CKB_RECIPIENT
+            || size == TOKEN_BASE || size == TOKEN_RECIPIENT
+            else SessionError::BadArgs;
     }
-    let token = size >= 128;
+    let token = size >= TOKEN_BASE;
     let mut recipient: u64 = 0;
-    if size == 112 || size == 120 { recipient = 80; }
-    if size >= 160 { recipient = 128; }
+    if size == CKB_RECIPIENT || size == CKB_RECIPIENT_DEADLINE { recipient = BASE; }
+    if size >= TOKEN_RECIPIENT { recipient = TOKEN_BASE; }
     let count = ckb::cell_count(first);
     let inputs = ckb::cell_count(source::input(0));
     let mut delegated: bool = false;
@@ -210,7 +242,7 @@ fn authorize() -> bool {
     }
     if !delegated {
         require deadline else SessionError::NotAuthorized;
-        require deadline_reached(count, inputs, word(size - 8)) else SessionError::DeadlineNotReached;
+        require deadline_reached(count, inputs, word(size - WORD_BYTES)) else SessionError::DeadlineNotReached;
     }
     // Only inputs in this group count against the token spending limit.
     // Upstream takes the first 16 bytes on inputs, with exact width on change.
@@ -229,8 +261,8 @@ fn authorize() -> bool {
                 typed = true;
                 expected = actual;
             }
-            require ckb::cell_data_size(cell) >= 16 else SessionError::TokenData;
-            tokens = add_tokens(tokens, amount(ckb::cell_data_u64_le(cell, 0), ckb::cell_data_u64_le(cell, 8)));
+            require ckb::cell_data_size(cell) >= AMOUNT_BYTES else SessionError::TokenData;
+            tokens = add_tokens(tokens, amount(ckb::cell_data_u64_le(cell, 0), ckb::cell_data_u64_le(cell, WORD_BYTES)));
         }
     }
     if delegated { return spend(count, inputs, recipient, token, tokens); }

@@ -39,6 +39,9 @@ fn profile(row: &Value, original: &[u8], program: Option<&[u8]>) -> Value {
     for dep in mock.mock_info.cell_deps {
         ctx.create_cell_with_out_point(dep.cell_dep.out_point(), dep.output, dep.data);
     }
+    let tx_bytes = mock.tx.as_slice().len();
+    let witness_vector_bytes = mock.tx.witnesses().as_slice().len();
+    let witness_payload_bytes = mock.tx.witnesses().into_iter().map(|v| v.raw_data().len()).sum::<usize>();
     let trace = cost_trace::measure(&ctx, &mock.tx.into_view(), &script, ScriptGroupType::Lock, 100_000_000);
     assert_eq!(trace.status, "measured", "{id} {:?}", trace.unavailable_reason);
     assert_eq!(trace.stepped_cycles, trace.authoritative_cycles);
@@ -49,6 +52,9 @@ fn profile(row: &Value, original: &[u8], program: Option<&[u8]>) -> Value {
     json!({
         "exit": trace.exit_code.unwrap(),
         "cycles": trace.authoritative_cycles.unwrap(),
+        "tx_bytes": tx_bytes,
+        "witness_vector_bytes": witness_vector_bytes,
+        "witness_payload_bytes": witness_payload_bytes,
         "instructions": vm.instructions.values().sum::<u64>(),
         "stack_bytes": vm.observed_stack_bytes,
         "touched_bytes": vm.touched_guest_page_bytes,

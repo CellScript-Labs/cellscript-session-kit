@@ -8,7 +8,7 @@
     "typed_semantics": "verified",
     "version": "0.33.0-alpha.2"
   },
-  "compiler": "43aa64eeb9edc2f0a9a4cc054c4c3f683c273934",
+  "compiler": "ff66ab053e07440c522b0b68929be8cb2570d69d",
   "covered_runtime_features": [
     "ckb-serialized-script-read",
     "ckb-source-cell-fields",
@@ -304,10 +304,10 @@
     ],
     "schema": "cellscript-failure-abi-v1"
   },
-  "proof_plan_sha256": "8694f032d06fed8b85f9f87af593b919279db56bbe2b15ac21341b39f4137975",
+  "proof_plan_sha256": "2f2ae8be41f41ae771db26590fa69aee84e1a46a8baebf5156434ad3b8ed71b7",
   "proof_records": 87,
   "semantic_equivalence_claimed": false,
-  "source_sha256": "e2f1f65bf77d451092967e3416c4e0a4f751d6d6803b396c5d6445bebef5d2d6",
+  "source_sha256": "eda875bb2c5c8bcc997284ae4fa681f05de26b9319ba476b2367147e96f8ed28",
   "strict_issues": 0,
   "upstream": "7a7820d14643d9c878217965b8e6c0af1eacd0f6"
 }

@@ -18,7 +18,12 @@ const changes = {}
 for (const [i, row] of current.entries()) {
   const { native: old, ...previous } = baseline[i]
   const { native, ...same } = row
-  assert.deepEqual(same, previous)
+  // The old profiler did not serialize the three byte counts.
+  const { tx_bytes, witness_vector_bytes, witness_payload_bytes, ...rust } = same.rust
+  assert.equal(native.tx_bytes, tx_bytes + 37)
+  assert.equal(native.witness_vector_bytes, witness_vector_bytes)
+  assert.equal(native.witness_payload_bytes, witness_payload_bytes)
+  assert.deepEqual({ ...same, rust }, previous)
   assert.equal(native.exit, old.exit)
   assert.equal(native.exit, same.rust.exit)
   for (const key of ['cycles', 'instructions', 'syscall_count', 'stack_bytes', 'touched_bytes']) {

@@ -13,15 +13,14 @@ case "${1:-before}" in
 esac
 git cat-file -e "$base^{commit}" || { echo 'Use a full clone for the historical comparison.' >&2; exit 1; }
 git archive "$base" | tar -xf - -C "$work"
-diff -u "$work/src/session.cell" src/session.cell
+harness=1649c49656134f1368a9a23fb8143ebdb151a049
+git show "$harness:src/session.cell" | diff -u "$work/src/session.cell" -
 if [[ -f .deps/debugger.tar.gz ]]; then
   mkdir -p "$work/.deps"
   cp .deps/debugger.tar.gz "$work/.deps/"
 fi
-cp Cargo.{lock,toml} "$work/"
-cp tests/pair.rs "$work/tests/"
-cp -R examples/. "$work/examples/"
-cp scripts/{check.sh,profile.mjs} "$work/scripts/"
+# Use the trace producer that wrote the pinned historical digests.
+git archive "$harness" Cargo.lock Cargo.toml tests/pair.rs examples scripts/check.sh scripts/profile.mjs | tar -xf - -C "$work"
 cp "docs/results-$snapshot.json" "$work/docs/results.json"
 cp "docs/profile-$snapshot.json" "$work/docs/profile.json"
 (
